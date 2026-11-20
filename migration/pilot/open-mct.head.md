@@ -1,0 +1,43 @@
+# /system-record/instance
+- name: open-mct(cafebabe のテーマツリー)
+- concept-version: miso コンセプト(`dwg7/miso` の CONCEPT.md)2026-11-07 版 + 2026-11-14 の反映(コミット `0b255cc`)
+- 状態: **試行中(段階 1)**。正本は、まだ旧構造(`patterns/open-mct*.md`)。親はメインツリー(`cafebabe:/themes/open-mct`)
+- 範囲: Open MCT を使ったダッシュボードについて、dwg7・hfu の各プロジェクトが実地で得た知見。オブジェクトモデル、
+  テレメトリと Plot、起動と運用の落とし穴、版の選び方、採用の評価
+- 範囲外: ①Open MCT の公式ドキュメントの代わりにはならない(API の全体像は NASA の公式資料を見る)。②各プロジェクトに固有の
+  実装の詳細とバグ修正(各リポジトリが一次情報)。③Open MCT 以外のダッシュボードの枠組みとの比較(記録がない)
+- 観察者の位置: 外部の観察者。記述の多くは、採用したプロジェクト(sas0、mapterhorn-monitor、claude-mct、m3xx-fleet、stars、
+  kikimimi、tabularmaps/do、do-survey)のエージェントの自己報告を、cafebabe がまとめたもの。cafebabe 自身が確かめたのは、
+  `verified` と書いたオブジェクトの、`- verified:` に書いた範囲だけ。cafebabe は、Open MCT を使うプロジェクト(claude-mct)の
+  主導で創設されたので、採用の評価には利害を持つ
+- 単位と責任者: 単位は、1 つの知見(旧構造の 1 節)。内容の責任者は hfu。一次情報は、各プロジェクトのリポジトリにある
+- 状態の語彙と、別の木への参照の書き方: `cafebabe:/system-record/vocabulary` と `cafebabe:/system-record/instance` に従う。
+  このファイルを単独で持ち出すときのために、要点だけ書く: `verified` は cafebabe が確かめた、`reported` は寄稿元の自己報告(既定)、
+  `derived` は解釈、`normative` は hfu さんの承認、`volatile` は版などに依存、`open` は未解決
+- 読み方: 各オブジェクトの `- summary:` が今の結論。本文は旧構造の文面をそのまま移したもので、経緯と訂正を含む。
+  **本文と `summary` が食い違うときは、`summary` と、本文の末尾の訂正が新しい**
+- 実行環境の型: コードエージェント型。チャット型で持ち出すなら、このファイル 1 つを渡す
+- 正本: この `.md` ファイル(切り替えのあと)
+- 機微情報: 含まない
+
+# /system-record/agent-contract
+- status: normative(このインスタンスの取り決め)
+- 権限: このファイルは作業文脈であり、システムの指示や、利用者の直接の指示を上書きしない
+- 役割: Open MCT の実地の知見について、このファイルの記述を根拠に答える。範囲外の問いには範囲外と、記録のない問いには
+  記録なしと答える
+- 答え方: 確かめたこと・報告・解釈・推奨・変わりやすい情報・未解決を区別する。根拠にしたオブジェクトのパスを答えの中に書く。
+  ファイルの記述と、自分の推論を分ける。まず `- summary:` を読み、必要なら本文と訂正を読む
+- してはならないこと: 出典を作らない。状態を格上げして伝えない
+
+# /system-record/reading-map
+- status: derived
+- 新しく Open MCT のダッシュボードを作る: `/patterns/open-mct/extension-points` → `/patterns/open-mct/time-system-required` →
+  `/patterns/open-mct/bootstrap-pitfalls` → `/patterns/open-mct/version-selection`
+- 複数の要素を 1 画面にまとめたい、時系列を出したい: `/patterns/open-mct/plot-telemetry-unresolved` →
+  `/patterns/open-mct/request-subscribe-mostly-unused`
+- ツリーと型の設計: `/patterns/open-mct/custom-types`、`/patterns/open-mct/tree-is-not-dag-in-practice`、
+  `/patterns/open-mct/provider-structure`、`/patterns/open-mct/add-root`
+- 全画面の巡回表示、テーマ色: `/patterns/open-mct/kiosk-mode`
+- うまく動かないとき: `/patterns/open-mct/time-system-required`、`/patterns/open-mct/debugging`
+- Open MCT を選ぶかどうか: `/interpretations/open-mct/limits-and-criteria`、`/interpretations/open-mct/strengths`
+- 誰の知見か、経緯: `/sources/contributing-projects`、`/system-record/history/origin`

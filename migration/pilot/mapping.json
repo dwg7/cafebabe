@@ -1,0 +1,43 @@
+{
+ "_note": "旧構造の節 → 新しい木と仮想パス。status は移行時の割り当て(既定は reported。格上げしない)。",
+ "trees": {"cafebabe": "miso/cafebabe.md", "open-mct": "miso/open-mct.md"},
+ "sections": [
+  {"file":"patterns/local-dev-pitfalls.md","match":"JSON部分編集","tree":"cafebabe","path":"/patterns/local-dev-pitfalls/json-line-surgery","status":"reported","evidence":"単一事例(kitavolca)"},
+  {"file":"patterns/local-dev-pitfalls.md","match":"`python3 -m http.server`","tree":"cafebabe","path":"/patterns/local-dev-pitfalls/http-server-browser-cache","status":"reported","evidence":"単一事例(kitavolca)"},
+  {"file":"patterns/local-dev-pitfalls.md","match":"macOS標準のbash 3.2","tree":"cafebabe","path":"/patterns/local-dev-pitfalls/bash-32-no-assoc-array","status":"reported","evidence":"単一事例(kitavolca)"},
+  {"file":"patterns/local-dev-pitfalls.md","match":"非UTF-8シェルロケール","tree":"cafebabe","path":"/patterns/local-dev-pitfalls/non-utf8-locale-grep","status":"reported","evidence":"単一事例(sas0)"},
+  {"file":"patterns/local-dev-pitfalls.md","match":"macOSでSSH経由の外部ボリューム","tree":"cafebabe","path":"/patterns/local-dev-pitfalls/macos-ssh-external-volume-tcc","status":"reported","evidence":"単一事例(slate。hfuさんの操作の結果を、cafebabeが会話の中で聞いた)"},
+  {"file":"patterns/local-dev-pitfalls.md","match":"フリート運用でのローカル開発サーバーのポート衝突","tree":"cafebabe","path":"/patterns/local-dev-pitfalls/dev-server-port-collision","status":"reported","evidence":"単一事例(tabularmaps/do)"},
+  {"file":"patterns/local-dev-pitfalls.md","match":"ローカル開発サーバーのアクセスログ","tree":"cafebabe","path":"/patterns/local-dev-pitfalls/keep-access-log","status":"reported","evidence":"単一事例(doverture)。dorayakiの報告(2026-11-13)でも、アクセスログが切り分けに使われた"},
+  {"file":"patterns/local-dev-pitfalls.md","match":"`.gitignore`の`data/`","tree":"cafebabe","path":"/patterns/local-dev-pitfalls/gitignore-data-slash","status":"reported","evidence":"単一事例(plateau-juice)"},
+  {"file":"patterns/local-dev-pitfalls.md","match":"存在しないパスを混ぜた`git add`","tree":"cafebabe","path":"/patterns/local-dev-pitfalls/git-add-missing-path","status":"verified","verified":"`git add`が全体で失敗し、先にステージ済みの削除だけが残る挙動を、cafebabeが使い捨てリポジトリで確かめた(2026-10-02)。zukakuで起きたこと自体は報告","evidence":"寄稿1件(zukaku)+ cafebabeの再現"},
+
+  {"file":"patterns/open-mct.md","match":"寄稿プロジェクトと構成","tree":"open-mct","path":"/sources/contributing-projects","status":"reported, volatile","evidence":"各プロジェクトの自己報告(2026-09-01時点の表)","summary":"表の版は古い。2026-11-13時点の各プロジェクトの固定バージョンは /patterns/open-mct/version-selection の訂正を参照","freshness":"Open MCTの版と、採用プロジェクトの一覧は変わる。参照するときは各リポジトリを確かめる"},
+  {"file":"patterns/open-mct.md","match":"テーマ別ファイル","tree":"open-mct","path":"/system-record/history/split-2026-09-08","status":"reported","evidence":"cafebabe自身の記録(D18)","summary":"旧構造での3分割の案内。miso移行でテーマツリー1つに戻したので、案内としては役目を終えた。経緯として残す"},
+  {"file":"patterns/open-mct.md","match":"Open MCTの強み","tree":"open-mct","path":"/interpretations/open-mct/strengths","status":"derived","evidence":"採用側プロジェクト(sas0が中心)の声をまとめたもの。cafebabeは利害を持つ(/interpretations/open-mct/limits-and-criteria の冒頭)"},
+  {"file":"patterns/open-mct.md","match":"限界と選ぶ基準","tree":"open-mct","path":"/interpretations/open-mct/limits-and-criteria","status":"derived","evidence":"cafebabeの解釈(2026-10-20)。反実仮想なし。「選ぶときの基準」は案で、hfuさんの推奨ではない","summary":"ライブ・時系列なら有力。静的スナップショットなら必須でない。Plot・PlanLayout・Display Layout前提の設計は避ける。出口が安い。Plotを使えているのはclaude-mctだけ(2026-11-13に訂正)"},
+  {"file":"patterns/open-mct.md","match":"由来","tree":"open-mct","path":"/system-record/history/origin","status":"reported","evidence":"sas0・mapterhorn-japan-bridgeの決定ログに基づく記述"},
+
+  {"file":"patterns/open-mct-object-model.md","match":"唯一、一貫して信頼できる拡張ポイント","tree":"open-mct","path":"/patterns/open-mct/extension-points","status":"reported","evidence":"独立収束3件(sas0・mapterhorn-monitor・claude-mct)+ 追試(tabularmaps/do、4.3.1)"},
+  {"file":"patterns/open-mct-object-model.md","match":"カスタムtype登録","tree":"open-mct","path":"/patterns/open-mct/custom-types","status":"reported","evidence":"ヒアリング3件(2026-09-06)"},
+  {"file":"patterns/open-mct-object-model.md","match":"ツリーはDAGか","tree":"open-mct","path":"/patterns/open-mct/tree-is-not-dag-in-practice","status":"reported","evidence":"ヒアリング4件(2026-09-06)"},
+  {"file":"patterns/open-mct-object-model.md","match":"Object Providerの構造","tree":"open-mct","path":"/patterns/open-mct/provider-structure","status":"reported","evidence":"ヒアリング4件 + 助言→実装→検証1件(stars。独立収束とは重みが違う)"},
+  {"file":"patterns/open-mct-object-model.md","match":"ルート登録","tree":"open-mct","path":"/patterns/open-mct/add-root","status":"reported","evidence":"ヒアリング4件 + stars"},
+
+  {"file":"patterns/open-mct-telemetry.md","match":"Plot / Telemetry API","tree":"open-mct","path":"/patterns/open-mct/plot-telemetry-unresolved","status":"open","evidence":"証拠が対立(sas0は無描画、claude-mctは本体アプリで描画・最小再現で無描画)","summary":"結論は出ていない。確かなのは、telemetry.valuesはdomainを先・rangeを後に書くこと。PlanLayoutとDisplay Layoutは、providerが返す非永続オブジェクトと相性が悪いか、避けられている。実績のある経路は、単一の非永続provider+単一のカスタムビューにDOM/SVGを直接組むこと"},
+  {"file":"patterns/open-mct-telemetry.md","match":"`request()`/`subscribe()`","tree":"open-mct","path":"/patterns/open-mct/request-subscribe-mostly-unused","status":"reported","evidence":"ヒアリング(2026-09-06〜07)。独立収束3件 + 助言→実装1件(stars)+ tabularmaps/do"},
+
+  {"file":"patterns/open-mct-operations.md","match":"ブートストラップの落とし穴","tree":"open-mct","path":"/patterns/open-mct/bootstrap-pitfalls","status":"reported","evidence":"各項目の末尾の〔 〕が寄稿元","summary":"この節の「起動時の無害なコンソールエラー」と「'start'イベントの信頼性(未解決)」は、/patterns/open-mct/time-system-required(2026-10-22)で原因の候補が特定された。先にそちらを読むこと。CDNの版の固定、SharedWorkerの2系統、展開三角のセレクタは、今も有効"},
+  {"file":"patterns/open-mct-operations.md","match":"起動時の`reading 'key'`エラー","tree":"open-mct","path":"/patterns/open-mct/time-system-required","status":"verified","verified":"4.3.1(unpkg)の最小ページで、時刻設定の有無によるエラーと'start'発火の違いを、cafebabeが内蔵ブラウザで再現した(2026-10-22)。原因のスタックの特定はdo-surveyの報告。mapterhorn-monitorとkikimimiへの含意は推論で未検証。sas0 D74との食い違いは未解決","evidence":"寄稿1件(do-survey D47)+ cafebabeの再現","summary":"UTCTimeSystemをinstallするだけでは時刻系が選ばれない。start()の前にsetTimeSystem('utc')とsetMode('fixed', …)を呼ぶ"},
+  {"file":"patterns/open-mct-operations.md","match":"フルスクリーン／キオスクモード","tree":"open-mct","path":"/patterns/open-mct/kiosk-mode","status":"reported","evidence":"sas0 D58、mapterhorn-monitorで再現。テーマ色の項はtabularmaps/doとsas0"},
+  {"file":"patterns/open-mct-operations.md","match":"デバッグ手法","tree":"open-mct","path":"/patterns/open-mct/debugging","status":"reported","evidence":"独立収束3件(原因は別々)+ do-survey"},
+  {"file":"patterns/open-mct-operations.md","match":"バージョン選択","tree":"open-mct","path":"/patterns/open-mct/version-selection","status":"volatile","verified":"npmの公開日時とdist-tags、各リポジトリの固定バージョンを、cafebabeが確かめた(2026-10-20)","evidence":"sas0・claude-mctの報告 + cafebabeの確認","summary":"本文の「4.3.0の正式版は一度も出ていない」は誤りで、末尾の訂正(2026-10-20)が正しい: 4.3.0は2026-08-25、4.3.1は翌日に公開。dist-tagsは名前から読み取れない(stable: 4.0.0、unstable: 4.2.0、latest: 4.3.1)","freshness":"Open MCTの新しい版が出たら、dist-tagsと各プロジェクトの固定バージョンを確かめ直す。最終確認 2026-10-20"}
+ ],
+ "preambles": [
+  {"file":"patterns/local-dev-pitfalls.md","tree":"cafebabe","path":"/themes/local-dev-pitfalls"},
+  {"file":"patterns/open-mct.md","tree":"open-mct","path":"/system-record/history/preamble-open-mct"},
+  {"file":"patterns/open-mct-object-model.md","tree":"open-mct","path":"/system-record/history/preamble-object-model"},
+  {"file":"patterns/open-mct-telemetry.md","tree":"open-mct","path":"/system-record/history/preamble-telemetry"},
+  {"file":"patterns/open-mct-operations.md","tree":"open-mct","path":"/system-record/history/preamble-operations"}
+ ]
+}
