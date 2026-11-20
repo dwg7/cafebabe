@@ -121,3 +121,29 @@ MapLibre GL JSが自動的に表示する。実装コストがゼロになる。
 **実例(Known uses)**
 - `zukaku` — 2026-10-02の実験(未コミット)。出所はzukakuの報告のみで、cafebabe側では
   再現していない
+
+---
+
+## Overture buildingsのPMTiles(stars配信)を、タイル単位で集計するときの注意(未確定)
+
+**タグ**: 個別事情(cvalda。実測は1か所で、原因の切り分けは未了)
+
+**状況(Context)**
+`stars.optgeo.org/overture_buildings`(MVT、maxzoom 14、レイヤ`building`)のタイルを、ブラウザ上で
+読み込んで、建物の面積などを集計する場面。
+
+**問題/対立する力(Problem / Forces)**
+cvalda(2026-11-21の報告、実測は隣接2タイル×2か所)によると、z14のタイルでは、extentの外に頂点を持つ
+地物が約10%あり(タイルにbufferがある)、**同じidの建物が隣接する2タイルの両方に約185〜226件重複**して現れた。
+z15のタイルは404。**タイルごとに数えると二重に数える**可能性がある。切断された図形なのか、全体の図形が
+両方に入っているのかは、未測定。
+
+**解決(Solution)**
+未確定。集計の前に、idで重複を除くか、タイルの境界の内側だけを数えるかを決める。決める前に、実タイルで
+重複の中身(切断か全体か)を確かめる。cafebabeは、この実測を再現していない。
+
+**実例(Known uses)**
+- `cvalda`(報告のみ。`notes/`は未push。cafebabeが確かめたのは、タイル(14/14625/6016)が約1.18MBのMVTであることと、
+  TileJSONのmaxzoomが14であること)
+- 関連: `doverture`は、Overtureとbvmapを比べるとき、件数比と面積比で読みが変わると注意している
+  (`dwg7/doverture`のREADME、D31)
