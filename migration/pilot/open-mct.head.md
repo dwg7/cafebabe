@@ -1,6 +1,6 @@
 # /system-record/instance
 - name: open-mct(cafebabe のテーマツリー)
-- concept-version: miso コンセプト(`dwg7/miso` の CONCEPT.md)2026-11-07 版 + 2026-11-14 の反映(コミット `0b255cc`)
+- concept-version: miso コンセプト(`dwg7/miso` の CONCEPT.md)2026-11-07 版(`dwg7/miso` の HEAD `a0a63d4` に固定。仕様は暫定なので、中核の不変条件だけに依存する)
 - 状態: **試行中(段階 1)**。正本は、まだ旧構造(`patterns/open-mct*.md`)。親はメインツリー(`cafebabe:/themes/open-mct`)
 - 範囲: Open MCT を使ったダッシュボードについて、dwg7・hfu の各プロジェクトが実地で得た知見。オブジェクトモデル、
   テレメトリと Plot、起動と運用の落とし穴、版の選び方、採用の評価

@@ -1,0 +1,1805 @@
+{
+ "_note": "Build migration/mapping-all.json: a virtual path for every pattern section.",
+ "sections": [
+  {
+   "file": "patterns/administrative-records-as-observations.md",
+   "title": "届出の件数を「量 × 分け方 × 届出の割合」に分解して読む",
+   "theme": "administrative-records-as-observations",
+   "path": "/patterns/administrative-records-as-observations/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/administrative-records-as-observations.md",
+   "title": "年度の偏差は、前と後の両方と比べて「一時的な偏差」と「段」に分ける",
+   "theme": "administrative-records-as-observations",
+   "path": "/patterns/administrative-records-as-observations/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-capture.md",
+   "title": "連写のGPSは「1Hz量子化」で壊れる",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-capture.md",
+   "title": "ズームレンズは、ODMが焦点距離ごとに自動でカメラ群を作る。群が小さいと校正されず警告も無い",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-capture.md",
+   "title": "単一パスは飛行軸まわりの回転が拘束されない。交差パスを1回のバンドル調整に含める",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-capture.md",
+   "title": "重複率を保ったままの一様な間引きは、平均トラック長を壊して精度を犠牲にする",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-capture.md",
+   "title": "隣接コマはヘイズがあっても頑健にマッチするが、基線(コマ間隔)には上限がある",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-pipeline.md",
+   "title": "ODMは同一入力・同一設定でも結果が変わる。精度は「この成果物の値」であって「この手法の値」ではない",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-pipeline.md",
+   "title": "Apple SiliconでのDocker版ODMは、NodeODMのREST APIではなくbindマウント+`run.py`直接実行で動かす",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s07",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-pipeline.md",
+   "title": "ODMの「メモリ不足」は、出力サイズではなく点群の空間的な広がり(外れ値)が真因のことがある",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s08",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-pipeline.md",
+   "title": "PMTiles生成・配信の落とし穴: メタデータは生成時に埋める、`name`をソースIDと一致させない、bounds/centerは明示する",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s09",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-pipeline.md",
+   "title": "stars(Martin + Cloudflare)はメタデータを4時間キャッシュする。差し替え直後の検証にはキャッシュバスタが必須",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s10",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-pipeline.md",
+   "title": "二時期のオルソ画像が共登録できるかは、位相相関の弱ピーク棄却率で事前に見積もれる",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s11",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-screening.md",
+   "title": "ピンボケ選別にファイルサイズは使えない。EXIFだけを読む近道は存在しない",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s12",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-screening.md",
+   "title": "ラプラシアン分散の生値は「ボケ」と「ヘイズ」を区別できない",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s13",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry-screening.md",
+   "title": "JPEGのDRI(リスタートマーカ)は部分読み出しの鍵になりうるが、鮮鋭度指標を汚染する",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s14",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/aerial-photogrammetry.md",
+   "title": "由来",
+   "theme": "aerial-photogrammetry",
+   "path": "/patterns/aerial-photogrammetry/s15",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-execution-gotchas.md",
+   "title": "自動化ブラウザツールの非表示・バックグラウンドタブはWebGL描画を検証できない",
+   "theme": "agent-execution-gotchas",
+   "path": "/patterns/agent-execution-gotchas/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-execution-gotchas.md",
+   "title": "長時間バックグラウンド処理は`disown`ではなく、ハーネスが追跡できるポーリングでラップする",
+   "theme": "agent-execution-gotchas",
+   "path": "/patterns/agent-execution-gotchas/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-execution-gotchas.md",
+   "title": "タイムアウト無しのバックグラウンドSSH/ネットワーク一発コマンドは、無応答のまま無限に居座りうる",
+   "theme": "agent-execution-gotchas",
+   "path": "/patterns/agent-execution-gotchas/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-execution-gotchas.md",
+   "title": "リモートホストへ送り込んだスクリプト内で`ssh`ループを回すと、内側の`ssh`が親の標準入力を奪う",
+   "theme": "agent-execution-gotchas",
+   "path": "/patterns/agent-execution-gotchas/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-execution-gotchas.md",
+   "title": "サンドボックス化シェルでの`curl`結果は変数経由ではなく一時ファイル経由で扱う",
+   "theme": "agent-execution-gotchas",
+   "path": "/patterns/agent-execution-gotchas/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-execution-gotchas.md",
+   "title": "バックグラウンドプロセス起動後、シェルのcwdが暗黙にリセットされることがある",
+   "theme": "agent-execution-gotchas",
+   "path": "/patterns/agent-execution-gotchas/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-execution-gotchas.md",
+   "title": "権限分類器は、ユーザーの直接指示があっても自己の権限設定ファイルへの書き込みをブロックする",
+   "theme": "agent-execution-gotchas",
+   "path": "/patterns/agent-execution-gotchas/s07",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-execution-gotchas.md",
+   "title": "短いtimeoutで「リモート更新→即reboot」を1コマンドに包むと、処理続行中のプロセスを見失う",
+   "theme": "agent-execution-gotchas",
+   "path": "/patterns/agent-execution-gotchas/s08",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-personification.md",
+   "title": "「XXXさん」呼びは、セッションではなくリポジトリという役職への三人称的参照",
+   "theme": "agent-personification",
+   "path": "/patterns/agent-personification/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-personification.md",
+   "title": "呼称が指す「継続性」の性質は、プロジェクトの運用形態によって異なる",
+   "theme": "agent-personification",
+   "path": "/patterns/agent-personification/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-personification.md",
+   "title": "1つの呼称が、複数リポジトリへの職掌の分業実装を指すことがある",
+   "theme": "agent-personification",
+   "path": "/patterns/agent-personification/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-repository-boundaries.md",
+   "title": "複数リポジトリを1エージェントが抱えるのは、密な双方向結合があるときだけ「条件付きで良い」",
+   "theme": "agent-repository-boundaries",
+   "path": "/patterns/agent-repository-boundaries/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-repository-boundaries.md",
+   "title": "複数リポジトリを跨ぐと、リポジトリ固有の設定を「共通のデフォルト」に頼ってしまう",
+   "theme": "agent-repository-boundaries",
+   "path": "/patterns/agent-repository-boundaries/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-repository-boundaries.md",
+   "title": "複数リポジトリを抱えるセッションの境界は、外部から把握しにくい",
+   "theme": "agent-repository-boundaries",
+   "path": "/patterns/agent-repository-boundaries/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-repository-boundaries.md",
+   "title": "セッション識別子は時間軸でも安定しない。ユーザー単位の共有メモリは同一セッションの証明にならない",
+   "theme": "agent-repository-boundaries",
+   "path": "/patterns/agent-repository-boundaries/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/analysis-report-verification.md",
+   "title": "レポート本文の数字は、同じフォルダの根拠表か式で裏付けられるかを機械的に検査する",
+   "theme": "analysis-report-verification",
+   "path": "/patterns/analysis-report-verification/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/analysis-report-verification.md",
+   "title": "会話で計算した数は、根拠表に移すまで根拠ではない",
+   "theme": "analysis-report-verification",
+   "path": "/patterns/analysis-report-verification/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/analysis-report-verification.md",
+   "title": "発見の台帳 — 1行1発見、確度の状態を持たせ、修正された主張を履歴にする",
+   "theme": "analysis-report-verification",
+   "path": "/patterns/analysis-report-verification/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/analysis-report-verification.md",
+   "title": "台帳の主張を、根拠表とは別の計算で元データから再現する",
+   "theme": "analysis-report-verification",
+   "path": "/patterns/analysis-report-verification/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/analysis-report-verification.md",
+   "title": "人が書く仕分けの表と、計算で求めた集合は、ちょうど一致しなければ止める",
+   "theme": "analysis-report-verification",
+   "path": "/patterns/analysis-report-verification/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/analysis-report-verification.md",
+   "title": "機械の検査が全部通っても誤りは残る。作り手と別の文脈の独立レビューで拾う",
+   "theme": "analysis-report-verification",
+   "path": "/patterns/analysis-report-verification/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/cartogram-layout-optimization.md",
+   "title": "「全域を1つの目的関数で解く」より「境界は人が描き、最適化は境界内に限定する」方が説明可能でレビューが速い",
+   "theme": "cartogram-layout-optimization",
+   "path": "/patterns/cartogram-layout-optimization/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/cartogram-layout-optimization.md",
+   "title": "行政境界データが無い場合の隣接関係は、代表点のDelaunay三角分割+二段閾値で作る",
+   "theme": "cartogram-layout-optimization",
+   "path": "/patterns/cartogram-layout-optimization/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/cartogram-layout-optimization.md",
+   "title": "人手で固定した配置には理由コメントを必須にし、決定ログに転記する",
+   "theme": "cartogram-layout-optimization",
+   "path": "/patterns/cartogram-layout-optimization/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/cartogram-layout-optimization.md",
+   "title": "配置の妥当性は、実座標で塗った色の単調性を可視化すると一目で分かる",
+   "theme": "cartogram-layout-optimization",
+   "path": "/patterns/cartogram-layout-optimization/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/cartogram-layout-optimization.md",
+   "title": "一次データはlong-form、2D配置は派生物として扱う。空白セルも一次データに明示する",
+   "theme": "cartogram-layout-optimization",
+   "path": "/patterns/cartogram-layout-optimization/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/cartogram-layout-optimization.md",
+   "title": "目的関数をQAP形式に揃えると、1手評価がO(n)になり採点器と最適化器を共有できる",
+   "theme": "cartogram-layout-optimization",
+   "path": "/patterns/cartogram-layout-optimization/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/cartogram-layout-optimization.md",
+   "title": "グリッド候補の比較は「最悪シードが他候補の最良シードを上回るか」で判定し、シード雑音の議論を避ける",
+   "theme": "cartogram-layout-optimization",
+   "path": "/patterns/cartogram-layout-optimization/s07",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/cartogram-layout-optimization.md",
+   "title": "政治的に敏感な入力は、自前判断を挟まず出典データセットの「視点フィールド」で機械的に決める",
+   "theme": "cartogram-layout-optimization",
+   "path": "/patterns/cartogram-layout-optimization/s08",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/cartogram-layout-optimization.md",
+   "title": "オプションで出し入れする要素は、外縁の1列にだけ置く",
+   "theme": "cartogram-layout-optimization",
+   "path": "/patterns/cartogram-layout-optimization/s09",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/case-study-research.md",
+   "title": "専用ファイル化は「規模」に応じて判断する",
+   "theme": "case-study-research",
+   "path": "/patterns/case-study-research/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/case-study-research.md",
+   "title": "一つの前例を鵜呑みにせず、適用範囲を検証する",
+   "theme": "case-study-research",
+   "path": "/patterns/case-study-research/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/case-study-research.md",
+   "title": "「反映した/しなかった」を両方記録し、見送った理由も残す",
+   "theme": "case-study-research",
+   "path": "/patterns/case-study-research/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/case-study-research.md",
+   "title": "調査手法を使い分ける: 検索・実機操作・一次情報の発掘",
+   "theme": "case-study-research",
+   "path": "/patterns/case-study-research/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/case-study-research.md",
+   "title": "情報の鮮度は、間接証拠でしか判断できないことがある",
+   "theme": "case-study-research",
+   "path": "/patterns/case-study-research/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/case-study-research.md",
+   "title": "「学ぶが今は実装しない」という中間的な記録",
+   "theme": "case-study-research",
+   "path": "/patterns/case-study-research/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/ci-cd-pitfalls.md",
+   "title": "GitHub Actionsのcontainerジョブは、通常のジョブと挙動が地味に違う",
+   "theme": "ci-cd-pitfalls",
+   "path": "/patterns/ci-cd-pitfalls/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/ci-cd-pitfalls.md",
+   "title": "外部サイトに依存する検証はCIに入れず、手動スクリプトに分ける",
+   "theme": "ci-cd-pitfalls",
+   "path": "/patterns/ci-cd-pitfalls/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-source-verification.md",
+   "title": "依拠先の来歴を辿り、謝辞・説明文の正確性を担保する",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-source-verification.md",
+   "title": "データ出自を文書ではなく成果物自体に埋め込む",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-source-verification.md",
+   "title": "上流データの固定は、公式ハッシュ+使用ファイルのsha256を記録し、不一致をテストで失敗させる",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-source-verification.md",
+   "title": "気象庁bosaiの旧URLは200を返し続けたまま更新が止まっている。r8のJSONは配列全体を走査する",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-source-verification.md",
+   "title": "公開サイトの「CSVダウンロード」機能は、裏側で同じAPIをページングしているだけのことがある。生成コードがフィールド対応表になる",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-source-verification.md",
+   "title": "STACの`raster:bands`のscale/offsetを信じず、各COG自身のメタデータを読む。重複排除には`s2:product_uri`が使える",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-wrangling.md",
+   "title": "「179市町村」のような集計値をそのまま信じず、元データの余剰・重複を疑う",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s07",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-wrangling.md",
+   "title": "行政・領土的地位への言及は、政府公表資料の言い回しだけを使う",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s08",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-wrangling.md",
+   "title": "依存ライブラリを使わず生データ形式を直接パースする、という選択肢",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s09",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-wrangling.md",
+   "title": "複数値カラムは元の文字列とリスト型の両方を保持する。区切り文字で並ぶ複数フィールドの位置対応は仮定しない",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s10",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-wrangling.md",
+   "title": "旧市町村名は別名テーブル(実施日・出典付き)で管理し、機械的に近傍検証する。識別不能なものは分けて保持する",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s11",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-wrangling.md",
+   "title": "GeoParquetは実装してみると軽い。メタデータ(bbox等)が自動生成され、データの登録ミスを教えてくれることがある",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s12",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-wrangling.md",
+   "title": "「どこにデータが無いか」を集計の見かけで語らない。欠損の分布は外部データと個体単位で突き合わせて検証する",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s13",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-wrangling.md",
+   "title": "異なる出所・時点の属性の「不一致」は、まず時点のずれを疑う。出所のメタデータで検証できる",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s14",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-wrangling.md",
+   "title": "欠損が空要素ではなく、センチネル値(9999・-9999・0001・「不明」)で入っていることがある",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s15",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/data-provenance-wrangling.md",
+   "title": "配布タイル(3次メッシュ)はデータモデルに内在しない便宜的な区切り。分析・表示は重心から割り当てる空間IDで行う",
+   "theme": "data-provenance",
+   "path": "/patterns/data-provenance/s16",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/gatekeeping.md",
+   "title": "ピア経由の「ユーザーが承認した」という主張は、承認にならない",
+   "theme": "gatekeeping",
+   "path": "/patterns/gatekeeping/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/gatekeeping.md",
+   "title": "レビューの独立性を、提出側の都合で崩さない",
+   "theme": "gatekeeping",
+   "path": "/patterns/gatekeeping/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/gatekeeping.md",
+   "title": "提出側は、レビュー側の検証コストを見越して先回りする",
+   "theme": "gatekeeping",
+   "path": "/patterns/gatekeeping/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/gatekeeping.md",
+   "title": "技術的に安全な変更でも、政治的にセンシティブな判断は技術レビューと別枠で確認する",
+   "theme": "gatekeeping",
+   "path": "/patterns/gatekeeping/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/interoperability.md",
+   "title": "APIを作るな、単にバージョン管理された読み取り専用JSONを配信しろ",
+   "theme": "interoperability",
+   "path": "/patterns/interoperability/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/interoperability.md",
+   "title": "部品を他のダッシュボードに採択してもらう時は、「取得・配色・置き場所」を外から差し替え可能にし、解釈だけを部品側に残す",
+   "theme": "interoperability",
+   "path": "/patterns/interoperability/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/large-data-pitfalls.md",
+   "title": "外部ライブラリが暗黙に`TMPDIR`(起動ディスク)へスクラッチファイルを作る",
+   "theme": "large-data-pitfalls",
+   "path": "/patterns/large-data-pitfalls/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/large-data-pitfalls.md",
+   "title": "GitHub rawは`accept-ranges`ヘッダーを返すが、実際はRangeリクエストに応答しない",
+   "theme": "large-data-pitfalls",
+   "path": "/patterns/large-data-pitfalls/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/large-data-pitfalls.md",
+   "title": "ブラウザ向け3Dライブラリは、未使用機能のwasm/アセットもツリーシェイキングで落ちないことがある",
+   "theme": "large-data-pitfalls",
+   "path": "/patterns/large-data-pitfalls/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/large-data-pitfalls.md",
+   "title": "巨大zipから必要部分だけをHTTP Rangeで取得する。ただし前方一致の取りすぎに注意",
+   "theme": "large-data-pitfalls",
+   "path": "/patterns/large-data-pitfalls/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/licensing.md",
+   "title": "法人格を持たないGitHub Orgでは、著作権表示が要らないCC0がMITより素直な選択になりうる",
+   "theme": "licensing",
+   "path": "/patterns/licensing/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/licensing.md",
+   "title": "国土地理院データのPublic Data License(PDL1.0)は、出典表示と「加工・編集した」旨の明記の**両方**を要求する",
+   "theme": "licensing",
+   "path": "/patterns/licensing/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/local-dev-pitfalls.md",
+   "title": "JSON部分編集は「読み込み→書き出し」ではなく行単位の手術で",
+   "theme": "local-dev-pitfalls",
+   "path": "/patterns/local-dev-pitfalls/json-line-surgery",
+   "tree": "cafebabe",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/local-dev-pitfalls.md",
+   "title": "`python3 -m http.server`でのローカル動作確認は、ブラウザキャッシュに騙される",
+   "theme": "local-dev-pitfalls",
+   "path": "/patterns/local-dev-pitfalls/http-server-browser-cache",
+   "tree": "cafebabe",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/local-dev-pitfalls.md",
+   "title": "macOS標準のbash 3.2に`declare -A`(連想配列)は無い",
+   "theme": "local-dev-pitfalls",
+   "path": "/patterns/local-dev-pitfalls/bash-32-no-assoc-array",
+   "tree": "cafebabe",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/local-dev-pitfalls.md",
+   "title": "非UTF-8シェルロケールは、`grep`が日本語を文字境界の途中で欠けさせることがある",
+   "theme": "local-dev-pitfalls",
+   "path": "/patterns/local-dev-pitfalls/non-utf8-locale-grep",
+   "tree": "cafebabe",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/local-dev-pitfalls.md",
+   "title": "macOSでSSH経由の外部ボリュームアクセスが`Operation not permitted`になるのはTCC、Full Disk Accessは`sshd`本体ではなく`sshd-keygen-wrapper`に付与する",
+   "theme": "local-dev-pitfalls",
+   "path": "/patterns/local-dev-pitfalls/macos-ssh-external-volume-tcc",
+   "tree": "cafebabe",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/local-dev-pitfalls.md",
+   "title": "フリート運用でのローカル開発サーバーのポート衝突は、拒否されるだけでは終わらない——「別プロジェクトのサーバーを自分のものと誤認する」方が怖い",
+   "theme": "local-dev-pitfalls",
+   "path": "/patterns/local-dev-pitfalls/dev-server-port-collision",
+   "tree": "cafebabe",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/local-dev-pitfalls.md",
+   "title": "ローカル開発サーバーのアクセスログを潰さない",
+   "theme": "local-dev-pitfalls",
+   "path": "/patterns/local-dev-pitfalls/keep-access-log",
+   "tree": "cafebabe",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/local-dev-pitfalls.md",
+   "title": "`.gitignore`の`data/`は`docs/data/`まで無視する。ルート直下だけを指すなら`/data/`と書く",
+   "theme": "local-dev-pitfalls",
+   "path": "/patterns/local-dev-pitfalls/gitignore-data-slash",
+   "tree": "cafebabe",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/local-dev-pitfalls.md",
+   "title": "存在しないパスを混ぜた`git add`は全体が失敗する。先にステージ済みの削除だけがコミットされうる",
+   "theme": "local-dev-pitfalls",
+   "path": "/patterns/local-dev-pitfalls/git-add-missing-path",
+   "tree": "cafebabe",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-data-serving.md",
+   "title": "ランタイムハイドレーション: 静的style.jsonを持たない",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-data-serving.md",
+   "title": "CORS: Originを反射する実装に注意",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-data-serving.md",
+   "title": "attributionはTileJSONに埋め込むだけで自動表示される",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-data-serving.md",
+   "title": "tileSizeは明示する(512px vs 256px の混在)",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-data-serving.md",
+   "title": "大容量データはPMTiles + Martinのpmtiles.sourcesで",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-data-serving.md",
+   "title": "ベクタソースに`tileSize`<512を指定すると無言でハングする(v6.6、zukakuの実験)。タイル枚数は`page.on('request')`で数える",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-data-serving.md",
+   "title": "Overture buildingsのPMTiles(stars配信)を、タイル単位で集計するときの注意(未確定)",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s07",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": false
+  },
+  {
+   "file": "patterns/maplibre-gl-js-embedding.md",
+   "title": "左上パネルは折りたたみ可能にする",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s08",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-embedding.md",
+   "title": "ホバー情報は固定ドッキングパネルで表示する",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s09",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-embedding.md",
+   "title": "中心固定型の放射状コントロール/インジケーター",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s10",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-embedding.md",
+   "title": "hash:\"map\" で名前空間化する",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s11",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-embedding.md",
+   "title": "UIトグルの初期状態を決め打ちせず、実際のmap状態にイベントで同期する",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s12",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-embedding.md",
+   "title": "map.remove()を確実に呼ぶ(埋め込み先がビューを再構築する場合)",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s13",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-embedding.md",
+   "title": "iframe埋め込みよりネイティブ埋め込みを検討する",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s14",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-embedding.md",
+   "title": "MapLibre GL JS v6 をバンドラで取り込むなら`setWorkerUrl`を明示する",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s15",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "title": "ヘッドレスレンダリングはWebGLキャンバスを含められない",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s16",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "title": "実ブラウザの印刷とPlaywrightのpage.pdf()は別コードパス",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s17",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "title": "ブラウザ自動化ツールの非表示ペインでは、コンテナサイズが0x0になりうる",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s18",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "title": "fitBoundsのpaddingでズームレベルシフトができる",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s19",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "title": "名前付き`@page`(landscape)の要素高さが@page高さと一致すると、最後に空白ページが1枚増える。検証は「向き×最後のシート」で組む",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s20",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "title": "バージョン選定はバンドラの有無で決まる",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s21",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "title": "globe投影とfill-extrusionレイヤーの組み合わせは危険",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s22",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "title": "zoomLevelsToOverscaleのv6デフォルト変更に注意",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s23",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "title": "terrainは明示的にnullで無効化する",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s24",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "title": "3D terrain併用の可否は、データ規模とハードウェア制約で判断が分かれる(独立分岐)",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s25",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "title": "ラベルの太い白背景は icon-image で作る",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s26",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "title": "GetLegendGraphicでSLDの色をJSON抽出する",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s27",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "title": "塗り面を注記・建物・道路の下に置くには、最初の道路・建築物レイヤーのidを`beforeId`に渡す",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s28",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "title": "`raster-resampling: 'nearest'`が、組み込みブラウザで画像ソースを真っ黒に描いた(未再現・原因未確認)",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/s29",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "「今何が正しいか」と「なぜそうなったか」を同じファイルに混ぜない",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "決定ログは追記専用、既存エントリを書き換えない(ADR原則)",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "肥大化への対処: 索引化・退避・書き直しの3通り(未収束)",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "ドキュメント更新はコードの変更と同じコミット・同じターンで行う",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "見出しのリネームは相互参照・アンカーを静かに壊す",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "ディレクトリスコープの規約は、そのディレクトリのREADMEに置く",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "技術リファレンスは「測定根拠つき」で書く",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s07",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "1箇所に真実を集約し、他はポインタにする",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s08",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "横断ドキュメントは自分のDECISIONS.mdに混ぜず、独立させる",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s09",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "タグ付け: 「一般則」か「個別事情」かを明示する",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s10",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "GitHub Pagesの有効化は`gh api`で完結できる。ビルド完了は`pages/builds/latest`をポーリングする",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s11",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "文書内のプレースホルダ・スクラッチパス残留をテストで検出する",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s12",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/markdown-file-conventions.md",
+   "title": "GitHub Pagesをリポジトリルートから公開すると、CLAUDE.md等のエージェント用文脈ファイルも公開物になる",
+   "theme": "markdown-file-conventions",
+   "path": "/patterns/markdown-file-conventions/s13",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-object-model.md",
+   "title": "唯一、一貫して信頼できる拡張ポイント",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/extension-points",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-object-model.md",
+   "title": "カスタムtype登録（`openmct.types.addType()`）の使われ方",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/custom-types",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-object-model.md",
+   "title": "ツリーはDAGか — 実務では単一親ツリーに落ち着く",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/tree-is-not-dag-in-practice",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-object-model.md",
+   "title": "Object Providerの構造 — 「1 namespace = 1 provider」は共通、内部が「多役」かは割れる",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/provider-structure",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-object-model.md",
+   "title": "ルート登録（`addRoot`）— 4プロジェクトとも固定識別子版、関数/Promise版は未使用",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/add-root",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-operations.md",
+   "title": "ブートストラップの落とし穴",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/bootstrap-pitfalls",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-operations.md",
+   "title": "起動時の`reading 'key'`エラーの原因は、時刻系を選んでいない設定漏れだった(2026-10-22)",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/time-system-required",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-operations.md",
+   "title": "フルスクリーン／キオスクモードのパターン（巡回モード）",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/kiosk-mode",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-operations.md",
+   "title": "デバッグ手法",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/debugging",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-operations.md",
+   "title": "バージョン選択：RCを含む最新を追うか、安定版で固定するか",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/version-selection",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-telemetry.md",
+   "title": "Plot / Telemetry API — 結論はまだ出ていない、証拠が対立している",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/plot-telemetry-unresolved",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct-telemetry.md",
+   "title": "`request()`/`subscribe()` — 5プロジェクト中4プロジェクトがTelemetry API自体を使っていない",
+   "theme": "open-mct",
+   "path": "/patterns/open-mct/request-subscribe-mostly-unused",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct.md",
+   "title": "寄稿プロジェクトと構成",
+   "theme": "open-mct",
+   "path": "/sources/contributing-projects",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct.md",
+   "title": "テーマ別ファイル",
+   "theme": "open-mct",
+   "path": "/system-record/history/split-2026-09-08",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct.md",
+   "title": "Open MCTの強み — dwg7がこれを使い続けることで何を得たいか",
+   "theme": "open-mct",
+   "path": "/interpretations/open-mct/strengths",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct.md",
+   "title": "限界と選ぶ基準 — 「強み」の対として(cafebabeの解釈、2026-10-20)",
+   "theme": "open-mct",
+   "path": "/interpretations/open-mct/limits-and-criteria",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/open-mct.md",
+   "title": "由来",
+   "theme": "open-mct",
+   "path": "/system-record/history/origin",
+   "tree": "open-mct",
+   "slug": "named(pilot)",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/progress-reporting.md",
+   "title": "プロジェクトごとに1本のissueを持ち、以降はコメントで追記する",
+   "theme": "progress-reporting",
+   "path": "/patterns/progress-reporting/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/progress-reporting.md",
+   "title": "報告テンプレート(height-coverage #988から抽出)",
+   "theme": "progress-reporting",
+   "path": "/patterns/progress-reporting/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/progress-reporting.md",
+   "title": "未完了の作業は時制で正直に書く(過大表明を避ける)",
+   "theme": "progress-reporting",
+   "path": "/patterns/progress-reporting/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/progress-reporting.md",
+   "title": "裏付けのない数字を書かない",
+   "theme": "progress-reporting",
+   "path": "/patterns/progress-reporting/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/progress-reporting.md",
+   "title": "GitHub issueの新規作成は公開行為: 下書き→ユーザー確認→投稿",
+   "theme": "progress-reporting",
+   "path": "/patterns/progress-reporting/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/raspberry-pi-appliance.md",
+   "title": "GPUが使えるかは「SoCの型番」ではなく「表示出力経路」で決まる",
+   "theme": "raspberry-pi-appliance",
+   "path": "/patterns/raspberry-pi-appliance/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/raspberry-pi-appliance.md",
+   "title": "表示用GLコンテキストとオフスクリーン用GLコンテキストは同一プロセスで共存させない",
+   "theme": "raspberry-pi-appliance",
+   "path": "/patterns/raspberry-pi-appliance/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/raspberry-pi-appliance.md",
+   "title": "完全オフライン運用のアプライアンスでは、ローカルHTTPサーバーよりファイル直読みを優先する",
+   "theme": "raspberry-pi-appliance",
+   "path": "/patterns/raspberry-pi-appliance/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/raspberry-pi-appliance.md",
+   "title": "キーボードレスアプライアンスには、systemdの`Conflicts=`による自動排他とオンスクリーンの安全な電源断手段が必須",
+   "theme": "raspberry-pi-appliance",
+   "path": "/patterns/raspberry-pi-appliance/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/raspberry-pi-appliance.md",
+   "title": "RTCバッテリー非搭載のRPiでは、電源断中に進行する情報(時刻等)を安易に表示しない",
+   "theme": "raspberry-pi-appliance",
+   "path": "/patterns/raspberry-pi-appliance/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/raspberry-pi-appliance.md",
+   "title": "DRM/KMSアプリの解像度はEDID自動認識に任せ、UI側は解像度非依存に作る",
+   "theme": "raspberry-pi-appliance",
+   "path": "/patterns/raspberry-pi-appliance/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/robust-pipeline-design.md",
+   "title": "べき等な完了マーカーで、クラッシュ→再起動のサイクルを安全に繰り返す",
+   "theme": "robust-pipeline-design",
+   "path": "/patterns/robust-pipeline-design/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/robust-pipeline-design.md",
+   "title": "接続経路(SSH等)と公開URLを最初から別の環境変数に分離する",
+   "theme": "robust-pipeline-design",
+   "path": "/patterns/robust-pipeline-design/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/robust-pipeline-design.md",
+   "title": "クラウド認証セッションの有効期限は、デフォルト任せにせず明示指定を検証する",
+   "theme": "robust-pipeline-design",
+   "path": "/patterns/robust-pipeline-design/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/robust-pipeline-design.md",
+   "title": "共有マシンでの計測は、「使っている」の申告では足りない。明示的な独占宣言が要る",
+   "theme": "robust-pipeline-design",
+   "path": "/patterns/robust-pipeline-design/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/static-site-publishing.md",
+   "title": "静的サイトは、JSとCSSをインラインにした1ファイルの`index.html`にまとめる。ハッシュつきのファイル名を使わない",
+   "theme": "static-site-publishing",
+   "path": "/patterns/static-site-publishing/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/static-site-publishing.md",
+   "title": "関連(他のファイルにある、Pages公開の知見)",
+   "theme": "static-site-publishing",
+   "path": "/patterns/static-site-publishing/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/style-composition.md",
+   "title": "symbolレイヤーは合成後に配列末尾へ安定ソートする",
+   "theme": "style-composition",
+   "path": "/patterns/style-composition/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/style-composition.md",
+   "title": "色相・彩度・明度による強調は、1つのレイヤーだけに独占させる",
+   "theme": "style-composition",
+   "path": "/patterns/style-composition/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/style-composition.md",
+   "title": "zoom-stopの閾値は勘で決めず、先行事例の実装コードを参考にする",
+   "theme": "style-composition",
+   "path": "/patterns/style-composition/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/style-composition.md",
+   "title": "権威ある元データの配色は、独自解釈を加えず忠実に再現する",
+   "theme": "style-composition",
+   "path": "/patterns/style-composition/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/style-composition.md",
+   "title": "ラベルの衝突検出を、あえて無効化した方がよい場合がある",
+   "theme": "style-composition",
+   "path": "/patterns/style-composition/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/style-composition.md",
+   "title": "自作の重ね書き要素は、ベースマップに依存しない固定スタイルで押し通す",
+   "theme": "style-composition",
+   "path": "/patterns/style-composition/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/style-composition.md",
+   "title": "印刷物はズームレベルが焼き付けで固定される——Webマップの「後で拡大」が効かない",
+   "theme": "style-composition",
+   "path": "/patterns/style-composition/s07",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/unattended-progress-visibility.md",
+   "title": "モニタリング専用の別リポジトリ・別デプロイ先を持ち、公開安全性を機械的に担保する",
+   "theme": "unattended-progress-visibility",
+   "path": "/patterns/unattended-progress-visibility/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/unattended-progress-visibility.md",
+   "title": "データが古い・不確かなときは、隠さず正直に注記する",
+   "theme": "unattended-progress-visibility",
+   "path": "/patterns/unattended-progress-visibility/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/unattended-progress-visibility.md",
+   "title": "副産物: モニタリング用リポジトリのコミット履歴が、tick単位の進捗ログになる",
+   "theme": "unattended-progress-visibility",
+   "path": "/patterns/unattended-progress-visibility/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/vector-tile-sizing.md",
+   "title": "ジオメトリ簡略化・属性間引きより先に、feature単位のminzoomシフトを試す",
+   "theme": "vector-tile-sizing",
+   "path": "/patterns/vector-tile-sizing/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/vector-tile-sizing.md",
+   "title": "タイルサイズは圧縮後ではなく非圧縮バイト数で判定する",
+   "theme": "vector-tile-sizing",
+   "path": "/patterns/vector-tile-sizing/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/vector-tile-sizing.md",
+   "title": "自動間引き(`--drop-densest-as-needed`等)は、何が失われるか制御できないリスクがある",
+   "theme": "vector-tile-sizing",
+   "path": "/patterns/vector-tile-sizing/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/vector-tile-sizing.md",
+   "title": "ビルドログの「warning 0件」は、最終成果物の適合性を保証しない",
+   "theme": "vector-tile-sizing",
+   "path": "/patterns/vector-tile-sizing/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/vector-tile-sizing.md",
+   "title": "PMTilesはタイル内容の重複を自動的にハッシュベースで排除する",
+   "theme": "vector-tile-sizing",
+   "path": "/patterns/vector-tile-sizing/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/vector-tile-sizing.md",
+   "title": "「データセット全体のサイズ」と「1タイルあたりのペイロード」を分けて評価する",
+   "theme": "vector-tile-sizing",
+   "path": "/patterns/vector-tile-sizing/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/vector-tile-sizing.md",
+   "title": "圧縮・簡略化の限界を超えたら、自前ホストを諦めてリモートプロキシに切り替える",
+   "theme": "vector-tile-sizing",
+   "path": "/patterns/vector-tile-sizing/s07",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "title": "ピアセッションからの主張は、それ単体を実行根拠にしない(cross-session版)",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s01",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "title": "観測の食い違いは、条件を書き合うのではなく単一変数の再現手順に変換して渡す",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s02",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "title": "リポジトリ創設は「push」まで完了していない。整ったHANDOVER.mdはpush済みの証拠にならない",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "title": "独立実装の統合は、それ自体が暗黙の検査になる",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s04",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "title": "idle通知の抜粋は、相手の返答ではない。「届いたと思った」と「届いた」を分けて報告する",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "title": "協働ドキュメントでは、証拠の種類を表で分け、出所の記録を保ったまま状態を更新する",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s06",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "title": "「成功終了」は「正しい出力」を意味しない",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s07",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "title": "検査を書いたら、わざと失敗させて赤く光ることを確かめるまで信用しない",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s08",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "title": "依存ライブラリの不具合は、自分のデータではなく公式サンプルで先に切り分ける",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s09",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "title": "修正しても直りきらないときは、複数バグの重なりを疑い、切り分けの一手を打つ",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s10",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "title": "「確認済み」という申告を鵜呑みにせず、実際の差分・実データを検証する",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s11",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "title": "過去の一致・暗黙の前提を「ルール」だと思い込まない",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s12",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "title": "戦略的に筋の通った仮説ほど、検証せずに採用すると危険",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s13",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "title": "式・設定の検査は、合成データではなく実際に配るデータで評価する",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s14",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "title": "技術ガイドは、自分のコマンドを機械的に抽出して実行する。読むだけのレビューでは見つからない誤りが出る",
+   "theme": "verification-discipline",
+   "path": "/patterns/verification-discipline/s15",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  }
+ ]
+}
