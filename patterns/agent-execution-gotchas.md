@@ -36,6 +36,8 @@ Claude Codeのブラウザ自動化ツールで、MapLibre GL JS/CesiumJS等のW
   成功しているのに地図が「loading…」のままになった。ワーカーの404による沈黙する失敗
   ([`patterns/maplibre-gl-js-embedding.md`](maplibre-gl-js-embedding.md))と症状が似るが、
   **アクセスログ(ワーカーが200か404か)で区別できる**(報告、2026-11-13)
+- `cvalda` — ブラウザペインが非表示だと`requestAnimationFrame`が止まり、MapLibre GL JS 6のスタイルが
+  永久に読み込まれなかった。コードは正常で、ペインを前面にすると直った(報告、2026-11-21)
 
 ---
 

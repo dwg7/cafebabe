@@ -325,3 +325,16 @@ Vite 8 + `maplibre-gl@6.18.0`の最小アプリをビルドして確かめた(**
   ([`static-site-publishing.md`](static-site-publishing.md)の実例参照)。
 - 非表示のブラウザペインでは`load`が発火せず、この沈黙する失敗と見分けにくい
   ([`agent-execution-gotchas.md`](agent-execution-gotchas.md)の実例参照)。
+
+**追記(2026-11-21、cvalda の報告)**: 1ファイルに**ワーカーも含めた**形が、ローカル配信で動いたと報告された
+(maplibre-gl 6.19.0、Vite 8.3.8、vite-plugin-singlefile 2.3.4。ローカル配信とブラウザペインのみ。
+GitHub Pages・実機は未確認。cvalda の`notes/`はまだリモートに無く、コードと記録は未確認)。
+- 自前の小さなWorkerは`?worker&inline`で単一の`index.html`の中で動いた。
+- MapLibreのワーカーは、`?raw`で文字列として取り込み、`Blob`→`URL.createObjectURL`→`setWorkerUrl`とすることで、
+  **隣に置かず**単一ファイル(約1.7MB)のまま、MLTのベクタタイルが描画された。上のdorayaki(ワーカーを隣に置く)とは
+  別の道で、「ワーカーはインラインできない」は**この方法で覆った**(報告)。
+- cafebabeが確かめたこと: 6.19.0の`maplibre-gl-worker.mjs`は約550KBで、相対`import`が無い(自己完結)。
+  この形は、ワーカーが自己完結の6.13.0以降でしか成り立たない(6.12.x以前はsharedのimportが要る)。
+- `maplibre-gl` v6は default export が無く、`import * as maplibregl`(または名前付き)で読む。
+- 非表示のブラウザペインでは`requestAnimationFrame`が止まり、スタイルが永久に読み込まれない(コードは正常で、
+  ペインを前面にすると直る)。[`agent-execution-gotchas.md`](agent-execution-gotchas.md)の既存の知見と同じ型。
