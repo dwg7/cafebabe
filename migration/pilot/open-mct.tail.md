@@ -33,12 +33,23 @@
 - freshness: `volatile` のオブジェクトを足したら、ここに 1 行足す。最終更新 2026-11-14
 - `/patterns/open-mct/version-selection` — Open MCT の版と dist-tags。最終確認 2026-10-20
 - `/sources/contributing-projects` — 採用プロジェクトと、その版の表。表は 2026-09-01 時点
+- 版に依存する記述を含むが、status は別のもの: `/patterns/open-mct/time-system-required`(4.3.1)、`/patterns/open-mct/bootstrap-pitfalls`、
+  `/patterns/open-mct/extension-points`(4.3.1 で追試)、`/patterns/open-mct/kiosk-mode`(Espresso のクラス名)
 
 # /inventory/unverified-implications
 - status: open
 - `/patterns/open-mct/time-system-required` の含意(mapterhorn-monitor の `'start'` 不発、kikimimi の `router.setPath()`)は、
   その構成では未検証。確かめられるのは、各プロジェクトの担当
-- 未再現のまま記録している報告は、このテーマにはない
+- このテーマの `reported` のオブジェクトは、すべて cafebabe が確かめていない報告である。cafebabe が再現を試みて再現できなかった
+  報告は、このテーマにはない
+
+# /inventory/mixed-status
+- status: open
+- 1 つの状態の語で表せない、確かさの混ざったオブジェクト(J1。オブジェクトの粒度の問題として扱う。分けるかどうかは、
+  移すだけで直さない方針のため、移行のあとに決める)。監査(`migration/pilot/status-audit-1.md`)の指摘:
+  `/sources/contributing-projects`、`/patterns/open-mct/version-selection`、`/patterns/open-mct/time-system-required`、
+  `/patterns/open-mct/bootstrap-pitfalls`、`/patterns/open-mct/plot-telemetry-unresolved`、
+  `/interpretations/open-mct/limits-and-criteria`、`/interpretations/open-mct/strengths`
 
 # /open-questions/plot-rendering
 - status: open

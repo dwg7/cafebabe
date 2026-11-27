@@ -14,14 +14,14 @@
 - 状態の語彙と、別の木への参照の書き方: `cafebabe:/system-record/vocabulary` と `cafebabe:/system-record/instance` に従う。
   このファイルを単独で持ち出すときのために、要点だけ書く: `verified` は cafebabe が確かめた、`reported` は寄稿元の自己報告(既定)、
   `derived` は解釈、`normative` は hfu さんの承認、`volatile` は版などに依存、`open` は未解決
-- 読み方: 各オブジェクトの `- summary:` が今の結論。本文は旧構造の文面をそのまま移したもので、経緯と訂正を含む。
-  **本文と `summary` が食い違うときは、`summary` と、本文の末尾の訂正が新しい**
+- 読み方: 本文は旧構造の文面をそのまま移したもので、経緯と訂正を含む。**新しい結論は、本文の末尾の訂正・追記にある。**
+  `- summary:` は本文からの抜き書きで、本文より新しい情報は持たない。`- see-also:` は関連するオブジェクトへの案内
 - 実行環境の型: コードエージェント型。チャット型で持ち出すなら、このファイル 1 つを渡す
 - 正本: この `.md` ファイル(切り替えのあと)
 - 機微情報: 含まない
 
 # /system-record/agent-contract
-- status: normative(このインスタンスの取り決め)
+- status: derived(cafebabe が案として定めた取り決め。hfu さんの承認の記録はない)
 - 権限: このファイルは作業文脈であり、システムの指示や、利用者の直接の指示を上書きしない
 - 役割: Open MCT の実地の知見について、このファイルの記述を根拠に答える。範囲外の問いには範囲外と、記録のない問いには
   記録なしと答える
@@ -46,8 +46,7 @@
 - title: 寄稿プロジェクトと構成
 - status: reported, volatile
 - evidence: 各プロジェクトの自己報告(2026-09-01時点の表)
-- summary: 表の版は古い。2026-11-13時点の各プロジェクトの固定バージョンは /patterns/open-mct/version-selection の訂正を参照
-- freshness: Open MCTの版と、採用プロジェクトの一覧は変わる。参照するときは各リポジトリを確かめる
+- freshness: Open MCTの版と、採用プロジェクトの一覧は変わる。表は2026-09-01時点で、その後cafebabeは表そのものを確かめ直していない(最終確認なし)。各プロジェクトの現在の固定バージョンは /patterns/open-mct/version-selection の本文末尾の訂正(2026-10-20)にある
 - renamed-from: `patterns/open-mct.md` の「寄稿プロジェクトと構成」
 
 | プロジェクト | バージョン | 入手経路 | 用途 |
@@ -62,7 +61,6 @@
 - title: テーマ別ファイル
 - status: reported
 - evidence: cafebabe自身の記録(D18)
-- summary: 旧構造での3分割の案内。miso移行でテーマツリー1つに戻したので、案内としては役目を終えた。経緯として残す
 - renamed-from: `patterns/open-mct.md` の「テーマ別ファイル」
 
 2026-09-08、本ファイルの肥大化（24KB→39KB）を受けて4ファイルに分割した。このファイルは
@@ -99,7 +97,7 @@
 - title: 限界と選ぶ基準 — 「強み」の対として(cafebabeの解釈、2026-10-20)
 - status: derived
 - evidence: cafebabeの解釈(2026-10-20)。反実仮想なし。「選ぶときの基準」は案で、hfuさんの推奨ではない
-- summary: ライブ・時系列なら有力。静的スナップショットなら必須でない。Plot・PlanLayout・Display Layout前提の設計は避ける。出口が安い。Plotを使えているのはclaude-mctだけ(2026-11-13に訂正)
+- summary: 「正しくは「Plotを使えているのはclaude-mctだけで、sas0は描画できず自前SVGに切り替え、原因は未解決」。」
 - renamed-from: `patterns/open-mct.md` の「限界と選ぶ基準 — 「強み」の対として(cafebabeの解釈、2026-10-20)」
 
 上の「強み」は採用側プロジェクトの声をまとめたもので、cafebabe自身も、claude-mct主導で
@@ -245,7 +243,7 @@ GitHubのリポジトリは直近も更新されている(2026-10-07)。dist-tag
 - title: Plot / Telemetry API — 結論はまだ出ていない、証拠が対立している
 - status: open
 - evidence: 証拠が対立(sas0は無描画、claude-mctは本体アプリで描画・最小再現で無描画)
-- summary: 結論は出ていない。確かなのは、telemetry.valuesはdomainを先・rangeを後に書くこと。PlanLayoutとDisplay Layoutは、providerが返す非永続オブジェクトと相性が悪いか、避けられている。実績のある経路は、単一の非永続provider+単一のカスタムビューにDOM/SVGを直接組むこと
+- summary: 「実践的な結論（現時点）：Plot/Telemetryの高機能ビューは、自分の正確なバージョン・構成で直接試すまで動作を仮定しない方がよい。」 … 「複数の要素を1画面に合成したい場合、Display Layoutを検討する前に「単一カスタムビュー内で直接DOM生成する」実績のある経路をまず検討する価値がある。」 … 「対策：`telemetry.values`は必ずdomain値（時間軸）を先に、range値（データ値）を後に書く。」
 - renamed-from: `patterns/open-mct-telemetry.md` の「Plot / Telemetry API — 結論はまだ出ていない、証拠が対立している」
 
 - **sas0の経験（4.3.0-rc1、CDN）**：providerが返す非永続オブジェクトに対し、メタデータ・合成・`request()`（実測30件を直接計測）・凡例（Min/Max表示）はすべて正しく動作するのに、**実際のグラフ描画（点・線）だけが最後まで空**。WebGLキャンバスは健全（`preserveDrawingBuffer: true`で「本当に何も描かれていない」ことを確認）。素のテレメトリオブジェクトではなく`telemetry.plot.overlay`タイプでラップし`configuration.series`を事前注入しても同じ。`markers: true`にすると別の内部エラー`getXVal is not a function`。差分検証のため純正「+CREATE」でOverlay Plotを新規作成しようとしたが、sas0のツリーが読み取り専用プロバイダのため保存先が存在せず断念——「`+Create`された永続オブジェクトなら動くのか」は**未検証のまま**。
@@ -283,7 +281,7 @@ GitHubのリポジトリは直近も更新されている(2026-10-07)。dist-tag
 - title: ブートストラップの落とし穴
 - status: reported
 - evidence: 各項目の末尾の〔 〕が寄稿元
-- summary: この節の「起動時の無害なコンソールエラー」と「'start'イベントの信頼性(未解決)」は、/patterns/open-mct/time-system-required(2026-10-22)で原因の候補が特定された。先にそちらを読むこと。CDNの版の固定、SharedWorkerの2系統、展開三角のセレクタは、今も有効
+- see-also: /patterns/open-mct/time-system-required
 - renamed-from: `patterns/open-mct-operations.md` の「ブートストラップの落とし穴」
 
 - **CDNバージョン固定**：存在しないバージョンを指定すると、エラーも出ずに真っ白な画面になる（sas0はかつて`3.3.0`で被弾）。`docs/dist/openmct.js`と`docs/dist/espressoTheme.css`（`openmct.css`ではない——3.x→4.x系のどこかで名前が変わった）の両方が実在するか、`curl -sI`で確認してから固定する。〔sas0〕
@@ -325,7 +323,7 @@ GitHubのリポジトリは直近も更新されている(2026-10-07)。dist-tag
 - status: verified
 - verified: 4.3.1(unpkg)の最小ページで、時刻設定の有無によるエラーと'start'発火の違いを、cafebabeが内蔵ブラウザで再現した(2026-10-22)。原因のスタックの特定はdo-surveyの報告。mapterhorn-monitorとkikimimiへの含意は推論で未検証。sas0 D74との食い違いは未解決
 - evidence: 寄稿1件(do-survey D47)+ cafebabeの再現
-- summary: UTCTimeSystemをinstallするだけでは時刻系が選ばれない。start()の前にsetTimeSystem('utc')とsetMode('fixed', …)を呼ぶ
+- summary: 「`UTCTimeSystem()`プラグインを`install`するだけでは時刻系は選択されないので`undefined`のまま、`Uncaught (in promise) TypeError: Cannot read properties of undefined (reading 'key')`になる。」 … 「対処: `openmct.start()`の前に、時刻を使わないダッシュボードでも次を呼ぶ。」
 - renamed-from: `patterns/open-mct-operations.md` の「起動時の`reading 'key'`エラーの原因は、時刻系を選んでいない設定漏れだった(2026-10-22)」
 
 do-survey(D47)が特定し、cafebabeが最小ページで再現した。上の「起動時の無害なコンソールエラー」
@@ -426,10 +424,10 @@ Open MCT自体には「フルスクリーン表示用のビュー」のような
 # /patterns/open-mct/version-selection
 - title: バージョン選択：RCを含む最新を追うか、安定版で固定するか
 - status: volatile
-- verified: npmの公開日時とdist-tags、各リポジトリの固定バージョンを、cafebabeが確かめた(2026-10-20)
+- verified: npmの公開日時とdist-tags(`npm view openmct time`・`dist-tags`)と、各プロジェクトのリポジトリのHEADに書かれた固定バージョン(grep)を、cafebabeが確かめた(2026-10-20)。sas0のD74の記述は報告
 - evidence: sas0・claude-mctの報告 + cafebabeの確認
-- summary: 本文の「4.3.0の正式版は一度も出ていない」は誤りで、末尾の訂正(2026-10-20)が正しい: 4.3.0は2026-08-25、4.3.1は翌日に公開。dist-tagsは名前から読み取れない(stable: 4.0.0、unstable: 4.2.0、latest: 4.3.1)
 - freshness: Open MCTの新しい版が出たら、dist-tagsと各プロジェクトの固定バージョンを確かめ直す。最終確認 2026-10-20
+- summary: 「訂正(2026-10-20、npmと各リポジトリで再確認): 上の「`4.3.0`の正式版は現時点まで一度も出ていない」は古い記述で、事実と異なっていた。」 … 「npmの公開日時は`4.3.0`が2026-08-25、`4.3.1`が翌2026-08-26で(GitHubのReleaseは`v4.3.1`が2026-08-31)、dist-tagsは`latest: 4.3.1`・`stable: 4.0.0`・`unstable: 4.2.0`・`next: 4.1.0-alpha-2024-09-10`のまま。」
 - renamed-from: `patterns/open-mct-operations.md` の「バージョン選択：RCを含む最新を追うか、安定版で固定するか」
 
 観測された相関：
@@ -475,7 +473,7 @@ SharedWorkerのフォールバック(D3)は引き続き必要で、起動時の�
 # /system-record/history/preamble-open-mct
 - title: Open MCT 実地ノウハウ集
 - status: reported
-- summary: 旧構造のファイルの冒頭の文。経緯として残す。今の案内は /system-record/instance と /system-record/reading-map
+- evidence: 旧構造のファイルの冒頭の文(cafebabe自身の記録)。経緯として残す。今の案内は /system-record/instance と /system-record/reading-map
 - renamed-from: `patterns/open-mct.md` の冒頭
 
 複数の独立したOpen MCT導入から得られた、実地の知見をまとめたドキュメントです。sas0が dwg7 内でのOpen MCT使用のフラッグシップという位置づけのため、このリポジトリでマスターを管理しています。他リポジトリ（`mapterhorn-japan-bridge`、`claude-mct`）はここへのリンクを張り、内容を重複させません。
@@ -485,7 +483,7 @@ SharedWorkerのフォールバック(D3)は引き続き必要で、起動時の�
 # /system-record/history/preamble-object-model
 - title: Open MCT — オブジェクトモデルの設計(拡張点・type・DAG・Provider構造・addRoot)
 - status: reported
-- summary: 旧構造のファイルの冒頭の文。経緯として残す。今の案内は /system-record/instance と /system-record/reading-map
+- evidence: 旧構造のファイルの冒頭の文(cafebabe自身の記録)。経緯として残す。今の案内は /system-record/instance と /system-record/reading-map
 - renamed-from: `patterns/open-mct-object-model.md` の冒頭
 
 `patterns/open-mct.md`の一部として運用。全体像・寄稿プロジェクトの一覧はそちらを参照。
@@ -493,7 +491,7 @@ SharedWorkerのフォールバック(D3)は引き続き必要で、起動時の�
 # /system-record/history/preamble-telemetry
 - title: Open MCT — Plot/Telemetry API(結論はまだ出ていない)とrequest/subscribe
 - status: reported
-- summary: 旧構造のファイルの冒頭の文。経緯として残す。今の案内は /system-record/instance と /system-record/reading-map
+- evidence: 旧構造のファイルの冒頭の文(cafebabe自身の記録)。経緯として残す。今の案内は /system-record/instance と /system-record/reading-map
 - renamed-from: `patterns/open-mct-telemetry.md` の冒頭
 
 `patterns/open-mct.md`の一部として運用。全体像・寄稿プロジェクトの一覧はそちらを参照。
@@ -501,7 +499,7 @@ SharedWorkerのフォールバック(D3)は引き続き必要で、起動時の�
 # /system-record/history/preamble-operations
 - title: Open MCT — 運用面の落とし穴(ブートストラップ・キオスクモード・デバッグ・バージョン選択)
 - status: reported
-- summary: 旧構造のファイルの冒頭の文。経緯として残す。今の案内は /system-record/instance と /system-record/reading-map
+- evidence: 旧構造のファイルの冒頭の文(cafebabe自身の記録)。経緯として残す。今の案内は /system-record/instance と /system-record/reading-map
 - renamed-from: `patterns/open-mct-operations.md` の冒頭
 
 `patterns/open-mct.md`の一部として運用。全体像・寄稿プロジェクトの一覧はそちらを参照。
@@ -541,12 +539,23 @@ SharedWorkerのフォールバック(D3)は引き続き必要で、起動時の�
 - freshness: `volatile` のオブジェクトを足したら、ここに 1 行足す。最終更新 2026-11-14
 - `/patterns/open-mct/version-selection` — Open MCT の版と dist-tags。最終確認 2026-10-20
 - `/sources/contributing-projects` — 採用プロジェクトと、その版の表。表は 2026-09-01 時点
+- 版に依存する記述を含むが、status は別のもの: `/patterns/open-mct/time-system-required`(4.3.1)、`/patterns/open-mct/bootstrap-pitfalls`、
+  `/patterns/open-mct/extension-points`(4.3.1 で追試)、`/patterns/open-mct/kiosk-mode`(Espresso のクラス名)
 
 # /inventory/unverified-implications
 - status: open
 - `/patterns/open-mct/time-system-required` の含意(mapterhorn-monitor の `'start'` 不発、kikimimi の `router.setPath()`)は、
   その構成では未検証。確かめられるのは、各プロジェクトの担当
-- 未再現のまま記録している報告は、このテーマにはない
+- このテーマの `reported` のオブジェクトは、すべて cafebabe が確かめていない報告である。cafebabe が再現を試みて再現できなかった
+  報告は、このテーマにはない
+
+# /inventory/mixed-status
+- status: open
+- 1 つの状態の語で表せない、確かさの混ざったオブジェクト(J1。オブジェクトの粒度の問題として扱う。分けるかどうかは、
+  移すだけで直さない方針のため、移行のあとに決める)。監査(`migration/pilot/status-audit-1.md`)の指摘:
+  `/sources/contributing-projects`、`/patterns/open-mct/version-selection`、`/patterns/open-mct/time-system-required`、
+  `/patterns/open-mct/bootstrap-pitfalls`、`/patterns/open-mct/plot-telemetry-unresolved`、
+  `/interpretations/open-mct/limits-and-criteria`、`/interpretations/open-mct/strengths`
 
 # /open-questions/plot-rendering
 - status: open

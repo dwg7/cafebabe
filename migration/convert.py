@@ -41,6 +41,27 @@ def clean(body):
     return body
 
 
+def extract(body, frags):
+    """J2: summary is an extract. Return, for each fragment, the whole sentence of the body containing it."""
+    text = ''
+    for ln in body:
+        piece = ln.strip()
+        if piece.startswith('- '):
+            piece = piece[2:]
+        if text and piece and text[-1].isascii() and text[-1].isalnum() and piece[0].isascii() and piece[0].isalnum():
+            text += ' '
+        text += piece
+    text = text.replace('**', '')  # bold markers are formatting; they break across sentence boundaries
+    sents = [x + '。' for x in text.split('。') if x]
+    out = []
+    for f in frags:
+        hit = [x for x in sents if f in x]
+        if len(hit) != 1:
+            sys.exit('summary fragment %r found in %d sentences' % (f, len(hit)))
+        out.append(hit[0].strip())
+    return out
+
+
 def convert_section(entry, title, body):
     out = ['# ' + entry['path'], '- title: ' + title, '- status: ' + entry['status']]
     rest, generality = [], None
@@ -51,9 +72,13 @@ def convert_section(entry, title, body):
         rest.append(ln)
     if generality:
         out.append('- generality: ' + generality)
-    for key in ('verified', 'evidence', 'summary', 'freshness'):
+    for key in ('verified', 'evidence', 'freshness'):
         if entry.get(key):
             out.append('- %s: %s' % (key, entry[key]))
+    if entry.get('summary_from'):
+        out.append('- summary: ' + ' … '.join('「%s」' % q for q in extract(body, entry['summary_from'])))
+    if entry.get('see_also'):
+        out.append('- see-also: ' + entry['see_also'])
     out.append('- renamed-from: `%s` の「%s」' % (entry['file'], title))
     out.append('')
     for ln in clean(rest):
@@ -97,7 +122,7 @@ def main():
         else:
             pre_objs[p['tree']].append('\n'.join(
                 ['# ' + p['path'], '- title: ' + (h1[0] if h1 else p['file']), '- status: reported',
-                 '- summary: 旧構造のファイルの冒頭の文。経緯として残す。今の案内は /system-record/instance と /system-record/reading-map',
+                 '- evidence: 旧構造のファイルの冒頭の文(cafebabe自身の記録)。経緯として残す。今の案内は /system-record/instance と /system-record/reading-map',
                  '- renamed-from: `%s` の冒頭' % p['file'], ''] + text))
     for tree, out_path in m['trees'].items():
         head = open('migration/pilot/%s.head.md' % tree, encoding='utf-8').read().rstrip('\n')
