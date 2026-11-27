@@ -9,7 +9,7 @@
   プロジェクトの分析の結論や戦略(`/authorities/private-repository-information`)。③ここに記録のないこと。範囲外の問いには
   範囲外と、記録のない問いには記録なしと答える
 - 観察者の位置: **取次役**。知見の多くは、寄稿したプロジェクトのエージェントの自己報告で、cafebabe は現場にいない
-  外部の観察者である。cafebabe が自分で確かめたものは `verified` とし、何を確かめたかを書く。それ以外は `reported`
+  外部の観察者である。状態の語は `/system-record/vocabulary` に従う(cafebabe が自分で確かめたものだけが `verified` で、既定は `reported`)
 - 単位と責任者: 単位は、パターン(1 つの状況・問題・解決・実例の組)。内容の責任者は hfu。各パターンの中身の一次情報は、
   寄稿元のプロジェクトにある
 - 木の構成: メインツリー(このファイル)が、小さいテーマをすべて持つ。大きいテーマは、テーマツリー(`miso/<テーマ>.md`)に
@@ -28,13 +28,17 @@
   - 次を区別して答える: cafebabe が確かめたこと(`verified`)、寄稿元の報告(`reported`)、cafebabe の解釈(`derived`)、
     hfu さんが承認した推奨と決定(`normative`)、変わりやすい情報(`volatile`)、未解決(`open`)
   - 根拠にしたオブジェクトのパスを、答えの中に書く。別の木なら、木の名前を付ける
+  - `- summary:` は本文からの抜き書きで、当たりを付けるためのもの。**答える前に本文(末尾の訂正・追記を含む)を読む。summary と本文が
+    食い違うときは本文が優先する。** status が `open` や `derived` のときは、summary だけで答えない
   - 記述にないことを、推測で埋めない。記録がなければ記録なし、範囲外なら範囲外と答える
   - 複数のテーマにまたがる問いでは、`/themes/…` の「あわせて読む」を辿る
 - してはならないこと: 出典を作らない。状態を格上げして伝えない。PRIVATE なプロジェクトの結論を書かない
 
 # /system-record/vocabulary
 - status: normative(試行版。確定ではない)
-- approved: hfu さん、2026-11-27(6 語の維持と、下の 2 点の追加。STATUS-2026-11-27 の J2・J3)
+- approved: hfu さん、2026-11-27。承認の範囲は、状態の 6 語の維持と、J3 の 2 点(自分の記録と案内の扱い、normative の `approved`)、
+  J2(`summary` は抜き書き)。**状態とは別の欄(`verified` の書き方、`generality`、`evidence`、`renamed-from`、`see-also`)の
+  定義は cafebabe の案で、承認の範囲の外**(`migration/pilot/STATUS-2026-11-27.md` §8)
 - 状態の語と、miso の中核の語への対応:
   - `verified` — cafebabe が一次情報で確かめた。**何を、いつ、どう確かめたかを `- verified:` に書く**。中核の `verified`
   - `reported` — 寄稿したプロジェクト、または記録の書き手の自己報告で、cafebabe が確かめ直していないもの。採点ではなく、
@@ -55,9 +59,9 @@
 - 実例(Known uses)の 1 件ごとの確かさは、その箇条書きの中の言葉(報告、cafebabe が確認、など)で示す
 
 # /authorities/source-precedence
-- status: normative
-- approved: hfu さん。規則 1・2 は cafebabe の `CLAUDE.md`「dwg7の組織文脈」(2026-09-02、hfu さん経由で dwg7 チャットから共有)、
-  規則 3 は hfu さんのグローバル指示(`~/.claude/CLAUDE.md` の項 4)。この 3 規則をこの形にまとめたのは cafebabe
+- status: derived(cafebabe がまとめた取り決め。この文面に対する hfu さんの承認の記録はない)
+- evidence: 規則 1・2 の元は cafebabe の `CLAUDE.md`「dwg7の組織文脈」(2026-09-02、hfu さん経由で dwg7 チャットから共有)、
+  規則 3 の元は hfu さんのグローバル指示(`~/.claude/CLAUDE.md` の項 4)。言い回しは cafebabe による
 - 規則 1: 各プロジェクトの `CLAUDE.md` と `DECISIONS.md` が一次情報である。この木の記述と食い違うときは、プロジェクト側を優先し、
   食い違いをここに記録する
 - 規則 2: 複数のプロジェクトが独立に同じ結論に達したことを、「dwg7 の標準」と書かない。意図的な指令か、独立した収束かを区別する
@@ -67,12 +71,16 @@
 
 # /authorities/private-repository-information
 - status: normative
-- approved: hfu さん、2026-09-09(D19)。2026-09-13 の追記(第三者の識別情報)は cafebabe が書いたもので、承認の記録はない
+- approved: hfu さん、2026-09-09(D19)。2026-09-13 の追記は別のオブジェクト(`/authorities/private-repository-information-third-parties`)
 - 書いてよいもの: プロジェクト名、URL(PRIVATE と明記)、技術構成の一言要約
 - 書かないもの: 分析や活動から得た結論、戦略の中身。当該のリポジトリの中に留める
 - 迷うとき: 登録の前に、該当のセッション本人に確かめる
-- 第三者: プロジェクトに関わる第三者の識別情報にも、同じ基準を当てる
 - 出典: `DECISIONS.md` の D19
+
+# /authorities/private-repository-information-third-parties
+- status: derived(cafebabe の追記。hfu さんの承認の記録はない)
+- 第三者: プロジェクトに関わる第三者の識別情報にも、`/authorities/private-repository-information` と同じ基準を当てる
+- 出典: `DECISIONS.md` の D19 の追記(2026-09-13)
 
 # /themes/open-mct
 - status: derived(cafebabe が作った案内)

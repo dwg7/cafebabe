@@ -1,0 +1,41 @@
+{
+ "_note": "段階 2 の B1: maplibre-gl-js をテーマツリーに。mapping.json に追記する分。既定は reported。normative は旧構造に hfu さんの承認の記録があるものだけ。",
+ "tree": {"maplibre-gl-js": "miso/maplibre-gl-js.md"},
+ "sections": [
+  {"file":"patterns/maplibre-gl-js-rendering.md","match":"バージョン選定はバンドラの有無","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/version-by-bundler","status":"normative","approved":"hfuさん、2026-09-03(claude-mct実施のD6サーベイの推奨。旧構造のタグに記録)","evidence":"実例6件(各プロジェクトの版の固定)","freshness":"MapLibreの新しい版が出たら確かめ直す。v6のUMD廃止は、cafebabeがunpkgで確認(2026-11-13、6.18.0で`.js`が404)"},
+  {"file":"patterns/maplibre-gl-js-rendering.md","match":"globe投影とfill-extrusion","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/globe-and-fill-extrusion","status":"reported","evidence":"寄稿(実例は本文)"},
+  {"file":"patterns/maplibre-gl-js-rendering.md","match":"zoomLevelsToOverscale","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/zoom-levels-to-overscale-v6","status":"reported","evidence":"寄稿","freshness":"版に依存(v6の既定値)"},
+  {"file":"patterns/maplibre-gl-js-rendering.md","match":"terrainは明示的にnull","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/terrain-null","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-rendering.md","match":"3D terrain併用の可否","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/terrain-by-scale-and-hardware","status":"reported","evidence":"横断ヒアリング(2026-09-04)。独立分岐"},
+  {"file":"patterns/maplibre-gl-js-rendering.md","match":"ラベルの太い白背景","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/label-halo-icon-image","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-rendering.md","match":"GetLegendGraphic","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/sld-colors-from-legend","status":"reported","evidence":"単一事例(vientiane-planning-map)"},
+  {"file":"patterns/maplibre-gl-js-rendering.md","match":"塗り面を注記・建物・道路の下","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/fill-below-roads-before-id","status":"reported","evidence":"単一事例(plateau-juice)"},
+  {"file":"patterns/maplibre-gl-js-rendering.md","match":"`raster-resampling: 'nearest'`","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/raster-resampling-nearest-black","status":"reported","evidence":"単一事例(snow-hokkaido)。cafebabeは再現を試みていない"},
+  {"file":"patterns/maplibre-gl-js-data-serving.md","match":"ランタイムハイドレーション","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/runtime-hydration","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-data-serving.md","match":"CORS: Originを反射","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/cors-origin-reflection","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-data-serving.md","match":"attributionはTileJSON","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/attribution-in-tilejson","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-data-serving.md","match":"tileSizeは明示する","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/explicit-tile-size","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-data-serving.md","match":"大容量データはPMTiles","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/pmtiles-via-martin","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-data-serving.md","match":"ベクタソースに`tileSize`<512","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/vector-tile-size-under-512-hang","status":"reported","evidence":"単一事例(zukakuの実験。未コミット)。cafebabeは再現していない"},
+  {"file":"patterns/maplibre-gl-js-data-serving.md","match":"Overture buildingsのPMTiles","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/overture-buildings-tile-duplicates","status":"open","evidence":"単一事例(cvaldaの報告。notesは未push)。解決は未確定と本文に書かれている"},
+  {"file":"patterns/maplibre-gl-js-embedding.md","match":"左上パネルは折りたたみ","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/collapsible-panel","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-embedding.md","match":"ホバー情報は固定ドッキング","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/docked-hover-panel","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-embedding.md","match":"中心固定型の放射状","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/radial-indicator","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-embedding.md","match":"hash:\"map\"","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/hash-namespacing","status":"normative","approved":"hfuさん、2026-09-03(claude-mct実施のD6サーベイの推奨。旧構造のタグに記録)","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-embedding.md","match":"UIトグルの初期状態","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/toggle-state-from-events","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-embedding.md","match":"map.remove()を確実に","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/map-remove-on-destroy","status":"reported","evidence":"単一事例(sas0)"},
+  {"file":"patterns/maplibre-gl-js-embedding.md","match":"iframe埋め込みより","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/native-over-iframe","status":"reported","evidence":"単一事例(sas0)"},
+  {"file":"patterns/maplibre-gl-js-embedding.md","match":"MapLibre GL JS v6 をバンドラで","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/v6-worker-url","status":"reported","evidence":"寄稿(doverture)+ 追記の報告(dorayaki、cvalda)。cafebabeが部分的に確かめた事柄(6.0.0〜6.19.0のワーカーのimportの有無、Vite 8でのビルド成果物、Pages上のワーカーのMIME)は本文の追記に、確かめた日と方法つきで書かれている。中心の主張(沈黙する失敗)はdovertureの報告","freshness":"版に依存。最終確認 2026-11-21(6.19.0)","see_also":"/patterns/maplibre-gl-js/version-by-bundler","summary_from":["6.13.0以降なら`?url`か`?worker&url`の1行で足りる"]},
+  {"file":"patterns/maplibre-gl-js-output-testing.md","match":"ヘッドレスレンダリング","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/headless-no-webgl","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-output-testing.md","match":"実ブラウザの印刷とPlaywright","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/print-vs-playwright-pdf","status":"reported","evidence":"寄稿(zukaku)"},
+  {"file":"patterns/maplibre-gl-js-output-testing.md","match":"ブラウザ自動化ツールの非表示ペイン","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/hidden-pane-zero-size","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-output-testing.md","match":"fitBoundsのpadding","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/fitbounds-padding-zoom-shift","status":"reported","evidence":"寄稿"},
+  {"file":"patterns/maplibre-gl-js-output-testing.md","match":"名前付き`@page`","tree":"maplibre-gl-js","path":"/patterns/maplibre-gl-js/named-page-landscape-blank","status":"reported","evidence":"寄稿(zukaku)。cafebabeはコードの存在だけを確認(本文)"}
+ ],
+ "preambles": [
+  {"file":"patterns/maplibre-gl-js-rendering.md","tree":"maplibre-gl-js","path":"/system-record/history/preamble-rendering"},
+  {"file":"patterns/maplibre-gl-js-data-serving.md","tree":"maplibre-gl-js","path":"/system-record/history/preamble-data-serving"},
+  {"file":"patterns/maplibre-gl-js-embedding.md","tree":"maplibre-gl-js","path":"/system-record/history/preamble-embedding"},
+  {"file":"patterns/maplibre-gl-js-output-testing.md","tree":"maplibre-gl-js","path":"/system-record/history/preamble-output-testing"}
+ ]
+}

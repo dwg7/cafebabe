@@ -111,6 +111,8 @@
    "status": "derived",
    "evidence": "cafebabeの解釈(2026-10-20)。反実仮想なし。「選ぶときの基準」は案で、hfuさんの推奨ではない",
    "summary_from": [
+    "以下は推論を含む",
+    "選ぶときの基準(案)",
     "正しくは「Plotを使えているのは"
    ]
   },
@@ -171,8 +173,7 @@
    "evidence": "証拠が対立(sas0は無描画、claude-mctは本体アプリで描画・最小再現で無描画)",
    "summary_from": [
     "実践的な結論（現時点）",
-    "Display Layoutを検討する前に",
-    "対策：`telemetry.values`は必ずdomain値"
+    "Display Layoutを検討する前に"
    ]
   },
   {
@@ -190,7 +191,10 @@
    "path": "/patterns/open-mct/bootstrap-pitfalls",
    "status": "reported",
    "evidence": "各項目の末尾の〔 〕が寄稿元",
-   "see_also": "/patterns/open-mct/time-system-required"
+   "see_also_from": {
+    "path": "/patterns/open-mct/time-system-required",
+    "frag": "2項目の原因に当たる可能性が高い"
+   }
   },
   {
    "file": "patterns/open-mct-operations.md",

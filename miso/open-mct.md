@@ -13,9 +13,12 @@
 - 単位と責任者: 単位は、1 つの知見(旧構造の 1 節)。内容の責任者は hfu。一次情報は、各プロジェクトのリポジトリにある
 - 状態の語彙と、別の木への参照の書き方: `cafebabe:/system-record/vocabulary` と `cafebabe:/system-record/instance` に従う。
   このファイルを単独で持ち出すときのために、要点だけ書く: `verified` は cafebabe が確かめた、`reported` は寄稿元の自己報告(既定)、
-  `derived` は解釈、`normative` は hfu さんの承認、`volatile` は版などに依存、`open` は未解決
+  `derived` は解釈と cafebabe 自身の案内、`normative` は hfu さんの承認(`- approved:` に承認者と日付)、`volatile` は版などに依存、
+  `open` は未解決。cafebabe 自身の過去の作業記録は、確かめ直していなければ `reported`。`- summary:` は本文からの抜き書き
 - 読み方: 本文は旧構造の文面をそのまま移したもので、経緯と訂正を含む。**新しい結論は、本文の末尾の訂正・追記にある。**
-  `- summary:` は本文からの抜き書きで、本文より新しい情報は持たない。`- see-also:` は関連するオブジェクトへの案内
+  `- summary:` は本文からの抜き書きで、本文より新しい情報は持たない。**summary と本文が食い違うときは本文が優先する。**
+  `- see-also:` は関連するオブジェクトへの案内。別のオブジェクトの本文が、このオブジェクトの記述を訂正していることがあり、
+  その場合は see-also にその本文の文を引いてある
 - 実行環境の型: コードエージェント型。チャット型で持ち出すなら、このファイル 1 つを渡す
 - 正本: この `.md` ファイル(切り替えのあと)
 - 機微情報: 含まない
@@ -26,7 +29,8 @@
 - 役割: Open MCT の実地の知見について、このファイルの記述を根拠に答える。範囲外の問いには範囲外と、記録のない問いには
   記録なしと答える
 - 答え方: 確かめたこと・報告・解釈・推奨・変わりやすい情報・未解決を区別する。根拠にしたオブジェクトのパスを答えの中に書く。
-  ファイルの記述と、自分の推論を分ける。まず `- summary:` を読み、必要なら本文と訂正を読む
+  ファイルの記述と、自分の推論を分ける。`- summary:` で当たりを付け、**答える前に本文(末尾の訂正・追記を含む)を読む。summary と
+  本文が食い違うときは本文が優先する。** status が `open` や `derived` のときは、summary だけで答えない
 - してはならないこと: 出典を作らない。状態を格上げして伝えない
 
 # /system-record/reading-map
@@ -97,7 +101,7 @@
 - title: 限界と選ぶ基準 — 「強み」の対として(cafebabeの解釈、2026-10-20)
 - status: derived
 - evidence: cafebabeの解釈(2026-10-20)。反実仮想なし。「選ぶときの基準」は案で、hfuさんの推奨ではない
-- summary: 「正しくは「Plotを使えているのはclaude-mctだけで、sas0は描画できず自前SVGに切り替え、原因は未解決」。」
+- summary: 「以下は推論を含む。」 … 「選ぶときの基準(案):1. ライブ・時系列・多数ストリームを扱うなら、Open MCTは有力。」 … 「正しくは「Plotを使えているのはclaude-mctだけで、sas0は描画できず自前SVGに切り替え、原因は未解決」。」
 - renamed-from: `patterns/open-mct.md` の「限界と選ぶ基準 — 「強み」の対として(cafebabeの解釈、2026-10-20)」
 
 上の「強み」は採用側プロジェクトの声をまとめたもので、cafebabe自身も、claude-mct主導で
@@ -243,7 +247,7 @@ GitHubのリポジトリは直近も更新されている(2026-10-07)。dist-tag
 - title: Plot / Telemetry API — 結論はまだ出ていない、証拠が対立している
 - status: open
 - evidence: 証拠が対立(sas0は無描画、claude-mctは本体アプリで描画・最小再現で無描画)
-- summary: 「実践的な結論（現時点）：Plot/Telemetryの高機能ビューは、自分の正確なバージョン・構成で直接試すまで動作を仮定しない方がよい。」 … 「複数の要素を1画面に合成したい場合、Display Layoutを検討する前に「単一カスタムビュー内で直接DOM生成する」実績のある経路をまず検討する価値がある。」 … 「対策：`telemetry.values`は必ずdomain値（時間軸）を先に、range値（データ値）を後に書く。」
+- summary: 「実践的な結論（現時点）：Plot/Telemetryの高機能ビューは、自分の正確なバージョン・構成で直接試すまで動作を仮定しない方がよい。」 … 「複数の要素を1画面に合成したい場合、Display Layoutを検討する前に「単一カスタムビュー内で直接DOM生成する」実績のある経路をまず検討する価値がある。」
 - renamed-from: `patterns/open-mct-telemetry.md` の「Plot / Telemetry API — 結論はまだ出ていない、証拠が対立している」
 
 - **sas0の経験（4.3.0-rc1、CDN）**：providerが返す非永続オブジェクトに対し、メタデータ・合成・`request()`（実測30件を直接計測）・凡例（Min/Max表示）はすべて正しく動作するのに、**実際のグラフ描画（点・線）だけが最後まで空**。WebGLキャンバスは健全（`preserveDrawingBuffer: true`で「本当に何も描かれていない」ことを確認）。素のテレメトリオブジェクトではなく`telemetry.plot.overlay`タイプでラップし`configuration.series`を事前注入しても同じ。`markers: true`にすると別の内部エラー`getXVal is not a function`。差分検証のため純正「+CREATE」でOverlay Plotを新規作成しようとしたが、sas0のツリーが読み取り専用プロバイダのため保存先が存在せず断念——「`+Create`された永続オブジェクトなら動くのか」は**未検証のまま**。
@@ -281,7 +285,7 @@ GitHubのリポジトリは直近も更新されている(2026-10-07)。dist-tag
 - title: ブートストラップの落とし穴
 - status: reported
 - evidence: 各項目の末尾の〔 〕が寄稿元
-- see-also: /patterns/open-mct/time-system-required
+- see-also: /patterns/open-mct/time-system-required — その本文から:「上の「起動時の無害なコンソールエラー」「`'start'`イベントの信頼性」の2項目の原因に当たる可能性が高い。」
 - renamed-from: `patterns/open-mct-operations.md` の「ブートストラップの落とし穴」
 
 - **CDNバージョン固定**：存在しないバージョンを指定すると、エラーも出ずに真っ白な画面になる（sas0はかつて`3.3.0`で被弾）。`docs/dist/openmct.js`と`docs/dist/espressoTheme.css`（`openmct.css`ではない——3.x→4.x系のどこかで名前が変わった）の両方が実在するか、`curl -sI`で確認してから固定する。〔sas0〕
@@ -536,7 +540,7 @@ SharedWorkerのフォールバック(D3)は引き続き必要で、起動時の�
 
 # /inventory/volatile
 - status: volatile
-- freshness: `volatile` のオブジェクトを足したら、ここに 1 行足す。最終更新 2026-11-14
+- freshness: `volatile` のオブジェクトを足したら、ここに 1 行足す。最終更新 2026-11-27
 - `/patterns/open-mct/version-selection` — Open MCT の版と dist-tags。最終確認 2026-10-20
 - `/sources/contributing-projects` — 採用プロジェクトと、その版の表。表は 2026-09-01 時点
 - 版に依存する記述を含むが、status は別のもの: `/patterns/open-mct/time-system-required`(4.3.1)、`/patterns/open-mct/bootstrap-pitfalls`、
@@ -551,11 +555,13 @@ SharedWorkerのフォールバック(D3)は引き続き必要で、起動時の�
 
 # /inventory/mixed-status
 - status: open
-- 1 つの状態の語で表せない、確かさの混ざったオブジェクト(J1。オブジェクトの粒度の問題として扱う。分けるかどうかは、
+- 1 つの状態の語で表せない、確かさの混ざったオブジェクト(J1。オブジェクトの粒度の問題として扱う。**網羅ではなく、監査で指摘された
+  もの**。`reported` の多くにも、寄稿者や cafebabe の「現時点の結論」が混ざっている。分けるかどうかは、
   移すだけで直さない方針のため、移行のあとに決める)。監査(`migration/pilot/status-audit-1.md`)の指摘:
   `/sources/contributing-projects`、`/patterns/open-mct/version-selection`、`/patterns/open-mct/time-system-required`、
   `/patterns/open-mct/bootstrap-pitfalls`、`/patterns/open-mct/plot-telemetry-unresolved`、
   `/interpretations/open-mct/limits-and-criteria`、`/interpretations/open-mct/strengths`
+- 題が確認の範囲より強いもの: `/patterns/open-mct/time-system-required`(題は旧構造の見出しのまま。確認の範囲は `- verified:`)
 
 # /open-questions/plot-rendering
 - status: open

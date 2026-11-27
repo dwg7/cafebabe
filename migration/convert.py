@@ -11,6 +11,7 @@ import json
 import re
 import sys
 
+BODIES = {}
 LABELS = [('**状況(Context)**', '## 状況'), ('**問題/対立する力(Problem / Forces)**', '## 問題'),
           ('**解決(Solution)**', '## 解決'), ('**実例(Known uses)**', '## 実例')]
 
@@ -79,6 +80,10 @@ def convert_section(entry, title, body):
         out.append('- summary: ' + ' … '.join('「%s」' % q for q in extract(body, entry['summary_from'])))
     if entry.get('see_also'):
         out.append('- see-also: ' + entry['see_also'])
+    if entry.get('see_also_from'):
+        sf = entry['see_also_from']
+        q = extract(BODIES[sf['path']], [sf['frag']])[0]
+        out.append('- see-also: %s — その本文から:「%s」' % (sf['path'], q))
     out.append('- renamed-from: `%s` の「%s」' % (entry['file'], title))
     out.append('')
     for ln in clean(rest):
@@ -98,6 +103,11 @@ def main():
         return cache[path]
     objs = {t: [] for t in m['trees']}
     used = set()
+    for e in m['sections']:
+        pre, secs = get(e['file'])
+        hits = [(t, b) for t, b in secs if t.startswith(e['match'])]
+        if len(hits) == 1:
+            BODIES[e['path']] = hits[0][1]
     for e in m['sections']:
         pre, secs = get(e['file'])
         hits = [(t, b) for t, b in secs if t.startswith(e['match'])]
