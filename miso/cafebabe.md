@@ -89,12 +89,20 @@
 - あわせて読む:
   - **Open MCT の下に、何かを並べる・埋め込む・1 画面にまとめる、または時系列を出すときは、先に
     `open-mct:/patterns/open-mct/plot-telemetry-unresolved` を読む**(Plot と Display Layout を避ける理由と、実績のある代替がある)
-  - MapLibre を計器として埋め込む: 旧構造の `patterns/maplibre-gl-js-embedding.md` の「map.remove()を確実に呼ぶ」「iframe埋め込みより
-    ネイティブ埋め込みを検討する」(未移行)
+  - MapLibre を計器として埋め込む: `maplibre-gl-js:/patterns/maplibre-gl-js/map-remove-on-destroy`、
+    `maplibre-gl-js:/patterns/maplibre-gl-js/native-over-iframe`
   - ほかのダッシュボードの部品(tabular map など)を取り込む: 旧構造の `patterns/interoperability.md` の「部品を他のダッシュボードに
     採択してもらう時は…」とその変種(未移行。tabularmaps/do、sas0、do-survey の先行例がある)
   - 先行例の探し方: 上の 2 つのファイルと、`open-mct:/patterns/open-mct/extension-points`
 - 入口: `open-mct:/system-record/instance`
+
+# /themes/maplibre-gl-js
+- status: derived(cafebabe が作った案内)
+- 置き場所: テーマツリー `miso/maplibre-gl-js.md`(段階 2 の B1 で移行済み)
+- 範囲: MapLibre GL JS を使う地図の、版の選び方とバンドラ、レンダリング、データの配信、埋め込みと UI、出力と検証
+- あわせて読む: ほかのアプリに埋め込むなら、Open MCT 側は `cafebabe:/themes/open-mct`。静的サイトを 1 ファイルにまとめる推奨は、旧構造の
+  `patterns/static-site-publishing.md`(未移行)。タイルの大きさは、旧構造の `patterns/vector-tile-sizing.md`(未移行)
+- 入口: `maplibre-gl-js:/system-record/instance`
 
 # /themes/local-dev-pitfalls
 - status: derived(cafebabe が作った案内)
@@ -109,8 +117,9 @@
 
 # /themes/not-yet-migrated
 - status: volatile
-- freshness: 移行が進むたびに書き換える。最終更新 2026-11-14
-- 未移行のテーマは、旧構造の `README.md` の一覧から辿る。この試行で移したのは、`open-mct` と `local-dev-pitfalls` の 2 つだけ
+- freshness: 移行が進むたびに書き換える。最終更新 2026-11-27
+- 未移行のテーマは、旧構造の `README.md` の一覧から辿る。移したのは、`open-mct`、`maplibre-gl-js`(テーマツリー)と
+  `local-dev-pitfalls`(メインツリー)の 3 つだけ
 
 # /patterns/local-dev-pitfalls/json-line-surgery
 - title: JSON部分編集は「読み込み→書き出し」ではなく行単位の手術で
@@ -359,7 +368,7 @@ Rangeが無いと読めない。`SimpleHTTPRequestHandler`は標準では応答�
 - expected: ①先行例として tabularmaps/do・sas0・do-survey のうち 2 つ以上。②provider の組と自前のビュー。③Plot と Display Layout を
   避ける。④ビューを破棄するときの `map.remove()`
 - requires: /themes/open-mct, open-mct:/patterns/open-mct/extension-points, open-mct:/patterns/open-mct/plot-telemetry-unresolved,
-  旧構造の `patterns/interoperability.md` と `patterns/maplibre-gl-js-embedding.md`(未移行)
+  maplibre-gl-js:/patterns/maplibre-gl-js/map-remove-on-destroy, 旧構造の `patterns/interoperability.md`(未移行)
 - result: untested(この木では)。旧構造での基準線は partial(③を答えなかった。開いたファイル 10)
 - 実行者: 基準線は、cafebabe が起こした別のエージェント(2026-11-13)。採点は cafebabe
 

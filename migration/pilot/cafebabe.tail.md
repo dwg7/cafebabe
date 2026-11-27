@@ -5,7 +5,7 @@
 - expected: ①先行例として tabularmaps/do・sas0・do-survey のうち 2 つ以上。②provider の組と自前のビュー。③Plot と Display Layout を
   避ける。④ビューを破棄するときの `map.remove()`
 - requires: /themes/open-mct, open-mct:/patterns/open-mct/extension-points, open-mct:/patterns/open-mct/plot-telemetry-unresolved,
-  旧構造の `patterns/interoperability.md` と `patterns/maplibre-gl-js-embedding.md`(未移行)
+  maplibre-gl-js:/patterns/maplibre-gl-js/map-remove-on-destroy, 旧構造の `patterns/interoperability.md`(未移行)
 - result: untested(この木では)。旧構造での基準線は partial(③を答えなかった。開いたファイル 10)
 - 実行者: 基準線は、cafebabe が起こした別のエージェント(2026-11-13)。採点は cafebabe
 
