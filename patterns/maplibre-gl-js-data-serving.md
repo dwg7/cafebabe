@@ -147,3 +147,29 @@ z15のタイルは404。**タイルごとに数えると二重に数える**可�
   TileJSONのmaxzoomが14であること)
 - 関連: `doverture`は、Overtureとbvmapを比べるとき、件数比と面積比で読みが変わると注意している
   (`dwg7/doverture`のREADME、D31)
+
+---
+
+## MLTのPMTilesをMartinで配るときは、PMTilesの圧縮を「なし」にする。複合ソースはMLTを再符号化しない
+
+**タグ**: 個別事情(stars。Martin 1.14.0での観察)
+
+**状況(Context)**
+MLT(MapLibre Tile、`application/vnd.maplibre-tile`、PMTilesのtile type 6)のPMTilesを、Martinで配信する場面。
+
+**問題/対立する力(Problem / Forces)**
+- PMTilesのタイルを gzip・brotli・zstd で圧縮すると、Martin 1.14.0 は MLT を読めない(「not yet supported」)。
+- 複数の地域ファイルを1つのスタイルで使うために、Martinの複合ソース(パスにIDをカンマでつなぐ)を使うと、
+  タイルが作り直されるのか、TileJSONがどう見えるのかが分からない。
+
+**解決(Solution)**
+- MLTのPMTilesは、タイルの圧縮を「なし」で作る(内部のディレクトリは gzip でよい)。
+- 複合ソースは、重ならない地域どうしならMLTでも使える。タイルはバイト単位で同じまま返り、content type も
+  `application/vnd.maplibre-tile` のまま。ただし複合ソースのTileJSONの`vector_layers`は、ソースの数だけ同じレイヤ名が
+  重複して並ぶ(描画には影響しないが、レイヤ数を数えるときに注意)。
+
+**実例(Known uses)**
+- `stars` — 複合ソース `bvmap-koicha-hokkaido,bvmap-koicha-tokyo` で、4件のタイルが単独ソースとバイト単位で一致することを
+  starsが測った(2026-10-24)。MLT+圧縮が読めない点は`bvmap-koicha`のセッションの報告で、**starsは確かめていない**と
+  記録している。出典: `hfu/stars`の`docs/KNOWN_FACTS.md`(cafebabeが2026-11-29に読んだ。cafebabeは再現していない)。
+  その後、2026-11-28に全国1ファイルの`bvmap-koicha`(tile type 6、圧縮なし)に切り替え、複合ソースは使わなくなった
