@@ -48,12 +48,11 @@
 # /patterns/maplibre-gl-js/version-by-bundler
 - title: バージョン選定はバンドラの有無で決まる
 - status: normative
-- generality: 一般則(**推奨**: バンドラ使用時はv6以降の最新版を推奨。hfuさん承認、2026-09-03、
+- generality: 一般則(**推奨**: バンドラ使用時はv6以降の最新版を推奨。hfuさん承認、2026-09-03、claude-mct実施のD6サーベイより)
+- approved: hfuさん、2026-09-03(claude-mct実施のD6サーベイの推奨。旧構造のタグに記録)
 - evidence: 実例6件(各プロジェクトの版の固定)
 - freshness: MapLibreの新しい版が出たら確かめ直す。v6のUMD廃止は、cafebabeがunpkgで確認(2026-11-13、6.18.0で`.js`が404)
 - renamed-from: `patterns/maplibre-gl-js-rendering.md` の「バージョン選定はバンドラの有無で決まる」
-
-claude-mct実施のD6サーベイより)
 
 ## 状況
 MapLibre GL JSのバージョンを選ぶとき。
@@ -143,12 +142,9 @@ terrainを明示的に無効化しないと、ページごとの見た目が微�
 # /patterns/maplibre-gl-js/terrain-by-scale-and-hardware
 - title: 3D terrain併用の可否は、データ規模とハードウェア制約で判断が分かれる(独立分岐)
 - status: reported
-- generality: 個別事情(標高データを持つプロジェクト間で判断が分かれている。「terrainは明示的に
+- generality: 個別事情(標高データを持つプロジェクト間で判断が分かれている。「terrainは明示的にnullで無効化する」(zukaku、上記)とは無効化の理由が異なる——zukakuは印刷物の物理的な貼り合わせ制約のためだが、こちらは表現力とコストのトレードオフの問題)
 - evidence: 横断ヒアリング(2026-09-04)。独立分岐
 - renamed-from: `patterns/maplibre-gl-js-rendering.md` の「3D terrain併用の可否は、データ規模とハードウェア制約で判断が分かれる(独立分岐)」
-
-nullで無効化する」(zukaku、上記)とは無効化の理由が異なる——zukakuは印刷物の物理的な
-貼り合わせ制約のためだが、こちらは表現力とコストのトレードオフの問題)
 
 ## 状況
 標高データを持つプロジェクトが地形の起伏を陰影で伝えたい場面。いずれも同じ形の
@@ -575,6 +571,7 @@ const heading = Math.round((screenOffset + map.getBearing() + 360) % 360);
 - title: hash:"map" で名前空間化する
 - status: normative
 - generality: 一般則(**推奨**、hfuさん承認、2026-09-03、claude-mct実施のD6サーベイより)
+- approved: hfuさん、2026-09-03(claude-mct実施のD6サーベイの推奨。旧構造のタグに記録)
 - evidence: 寄稿
 - renamed-from: `patterns/maplibre-gl-js-embedding.md` の「hash:"map" で名前空間化する」
 

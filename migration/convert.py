@@ -65,15 +65,24 @@ def extract(body, frags):
 
 def convert_section(entry, title, body):
     out = ['# ' + entry['path'], '- title: ' + title, '- status: ' + entry['status']]
-    rest, generality = [], None
+    rest, generality, in_tag = [], None, False
     for ln in clean(body):
         if ln.startswith('**タグ**') and generality is None:
             generality = ln.split(':', 1)[1].strip()
+            in_tag = True
             continue
+        if in_tag and ln.strip() and not ln.strip().startswith('**'):
+            # a tag that wraps onto following lines: join them (was spilling into the body)
+            piece = ln.strip()
+            if generality[-1].isascii() and generality[-1].isalnum() and piece[0].isascii() and piece[0].isalnum():
+                generality += ' '
+            generality += piece
+            continue
+        in_tag = False
         rest.append(ln)
     if generality:
         out.append('- generality: ' + generality)
-    for key in ('verified', 'evidence', 'freshness'):
+    for key in ('approved', 'verified', 'evidence', 'freshness'):
         if entry.get(key):
             out.append('- %s: %s' % (key, entry[key]))
     if entry.get('summary_from'):
