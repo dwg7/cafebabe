@@ -181,3 +181,65 @@ RPi4B+HDMIのキオスク/アプライアンスを、行き先が事前にわか
   (`just set-resolution auto|1080p|1440p|4k`)を用意しつつ、実運用のデフォルトはautoを推奨と
   した。マウスカーソル速度も`screen_size.height / 1080.0`で相対移動量をスケールする実装を
   追加(`src/vendor-patches/slint-linuxkms-backend/input.rs`)
+
+## 起動直後はDNSが引けない。リモートのソースを持つサービスは`Restart=on-failure`で立ち直らせる
+
+**タグ**: 個別事情(stars。Pi上でsystemdのユーザー単位を使う構成全般に一般化しうる)
+
+**状況(Context)**
+Raspberry Pi上で、ネットワーク越しの資源(HTTPのPMTilesなど)を起動時に解決するサービスを、systemdの
+**ユーザー**単位で動かす場面。
+
+**問題/対立する力(Problem / Forces)**
+- 起動直後はDNSがまだ使えない。Martin 1.14は、リモート(HTTP)のPMTilesソースを解決できないと、
+  起動時に`TileResolutionWarningsIssued`で終了する。
+- ユーザー単位の`After=network.target`では、システム側の`network-online.target`を待てない。
+
+**解決(Solution)**
+- `Restart=on-failure`(`RestartSec=5`)を残す。DNSが使えるようになった後の再起動で立ち直る。
+- リモートのソースを持つMartinをPiで動かすプロジェクトは、この設定を外さない。
+
+**実例(Known uses)**
+- `stars` — 2026-11-29の2回の再起動で、どちらも1回の再起動(`NRestarts=1`)で、約17秒後に立ち直った。
+  starsの報告(cross-session、2026-11-29)。cafebabeは確かめていない
+
+## Debian trixieのPiでは、パッケージ一覧が自動では更新されない。確かめるのはupdate-stamp
+
+**タグ**: 個別事情(stars。Debian trixieのPi全般に当てはまりうる)
+
+**状況(Context)**
+Raspberry Pi(Debian trixie)で、更新できるパッケージを`apt list --upgradable`で確かめる場面。
+
+**問題/対立する力(Problem / Forces)**
+- 既定では`APT::Periodic`が設定されていないので、`apt-daily.timer`が動いてもパッケージ一覧は更新されない。
+  `apt list --upgradable`は、何も出さないまま古い結果を見せる(沈黙する失敗)。
+- `InRelease`の更新時刻は、アーカイブ側の時刻で、手元で更新した時刻ではない。
+
+**解決(Solution)**
+- `/etc/apt/apt.conf.d/`に、一覧の更新だけを有効にする設定を置く(`Update-Package-Lists "1"`。
+  ダウンロード・autoclean・unattended-upgradeは`"0"`)。
+- 効いたかは、`/var/lib/apt/periodic/update-stamp`の時刻で確かめる。
+
+**実例(Known uses)**
+- `stars` — `/etc/apt/apt.conf.d/02periodic-stars`で一覧の更新だけを有効にした。starsの報告
+  (cross-session、2026-11-29)。cafebabeは確かめていない
+
+## ブートローダー(rpi-eeprom)は、新しいパッケージを入れても自動では書き込まれない
+
+**タグ**: 個別事情(stars。Raspberry Pi 4・5全般に当てはまりうる)
+
+**状況(Context)**
+Raspberry Piのブートローダー(EEPROM)を、パッケージの更新に合わせて新しくしたい場面。
+
+**問題/対立する力(Problem / Forces)**
+- 起動時の`rpi-eeprom-update.service`(`-s -a`)は、今のブートローダーがパッケージの定める**最低限の版より
+  古いとき**だけ書き込む。それより新しい版のパッケージを入れても、自動では書き込まれない。
+- 端末で`rpi-eeprom-update`を素で実行すると、確認(`[y/N]`)を求めてくる。
+
+**解決(Solution)**
+- `rpi-eeprom-update -a`で書き込みを予約し、次の再起動で適用する。再起動は人が立ち会う。
+
+**実例(Known uses)**
+- `stars` — 2026-11-29に、ブートローダーを2026-10-30版にした(カーネル6.18.60と同時、hfuさんが立ち会い)。
+  あわせて、`rpi-swap` 1.2.4が`ack`と`libfile-next-perl`に依存するようになった。starsの報告
+  (cross-session、2026-11-29)。cafebabeは確かめていない
