@@ -44,16 +44,25 @@ def clean(body):
 
 def extract(body, frags):
     """J2: summary is an extract. Return, for each fragment, the whole sentence of the body containing it."""
-    text = ''
+    text, in_fence = '', False
     for ln in body:
         piece = ln.strip()
+        if piece.startswith('```'):
+            in_fence = not in_fence
+            text += '。'  # a code block ends a sentence; its contents are never extracted
+            continue
+        if in_fence:
+            continue
+        if not piece or (piece.startswith('**') and piece.endswith('**')):
+            text += '。'  # a blank line or a section label ends a sentence
+            continue
         if piece.startswith('- '):
             piece = piece[2:]
         if text and piece and text[-1].isascii() and text[-1].isalnum() and piece[0].isascii() and piece[0].isalnum():
             text += ' '
         text += piece
     text = text.replace('**', '')  # bold markers are formatting; they break across sentence boundaries
-    sents = [x + '。' for x in text.split('。') if x]
+    sents = [x + '。' for x in text.split('。') if x.strip()]
     out = []
     for f in frags:
         hit = [x for x in sents if f in x]

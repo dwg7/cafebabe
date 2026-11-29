@@ -656,7 +656,7 @@ iframeでの埋め込みは、sandbox属性(`allow-same-origin`等)まわりの�
 - generality: 一般則
 - evidence: 寄稿(doverture)+ 追記の報告(dorayaki、cvalda)。cafebabeが部分的に確かめた事柄(6.0.0〜6.19.0のワーカーのimportの有無、Vite 8でのビルド成果物、Pages上のワーカーのMIME)は本文の追記に、確かめた日と方法つきで書かれている。中心の主張(沈黙する失敗)はdovertureの報告
 - freshness: 版に依存。最終確認 2026-11-21(6.19.0)
-- summary: 「運用上の指針: 6.13.0以降なら`?url`か`?worker&url`の1行で足りる。」
+- summary: 「バンドラが MapLibre をバンドルに取り込むと`import.meta.url`は`assets/index.js`になり、存在しない`assets/maplibre-gl-worker.mjs`を探しに行って404になる。」 … 「運用上の指針: 6.13.0以降なら`?url`か`?worker&url`の1行で足りる。」
 - see-also: /patterns/maplibre-gl-js/version-by-bundler
 - renamed-from: `patterns/maplibre-gl-js-embedding.md` の「MapLibre GL JS v6 をバンドラで取り込むなら`setWorkerUrl`を明示する」
 

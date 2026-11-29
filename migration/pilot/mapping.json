@@ -438,6 +438,7 @@
    "freshness": "版に依存。最終確認 2026-11-21(6.19.0)",
    "see_also": "/patterns/maplibre-gl-js/version-by-bundler",
    "summary_from": [
+    "バンドラが MapLibre をバンドルに取り込むと",
     "6.13.0以降なら`?url`か`?worker&url`の1行で足りる"
    ]
   },
