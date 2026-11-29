@@ -191,6 +191,9 @@ MLT(MapLibre Tile、`application/vnd.maplibre-tile`、PMTilesのtile type 6)のP
   **追記(2026-11-29、starsに照合)**: starsが確かめられるのは、配っているMLT(`bvmap-koicha*`、`dorayaki-*`)が
   すべてタイルの圧縮「なし」で、Martinがそのまま通すことまで。「なし」が**必須か**は、starsは試していない。
   全国ファイルのヘッダは、tile type 6・タイルの圧縮なし・内部の圧縮gzip・z3〜16(starsが読んだ)
+- `cvalda` — 北海道内の6タイル(z14〜16)で、全国の`bvmap-koicha`と`bvmap-koicha-hokkaido`がバイト単位で一致した
+  (どちらもMLT。cvaldaの確認、2026-11-29)。地域ファイルから全国ファイルへ切り替えても、北海道内のタイルの中身は
+  変わらないことの裏付け(6タイルのみ)
 
 ## Martinの配信の細かな挙動(1.14、stars の観察)。スタイルは再直列化され、欠けたタイルは範囲内で204
 
