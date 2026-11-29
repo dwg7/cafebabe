@@ -1,6 +1,6 @@
 # /system-record/instance
 - name: cafebabe(メインツリー)
-- concept-version: miso コンセプト(`dwg7/miso` の CONCEPT.md)2026-11-07 版(`dwg7/miso` の HEAD `a0a63d4` に固定。仕様は暫定なので、中核の不変条件だけに依存する)
+- concept-version: miso コンセプト(`dwg7/miso` の CONCEPT.md)2026-11-14 改訂版と FORMAT.md(暫定、2026-11-14 初版)(`dwg7/miso` の HEAD `4f082ea` に固定。2026-11-30 に `a0a63d4` から上げた(hfu さんの判断 K1)。仕様は暫定なので、中核の不変条件だけに依存する)
 - 状態: **試行中(段階 1)**。正本は、まだ旧構造(`patterns/`)。この木は、ブランチ `miso-pilot` の上の試作で、
   移行の決定(`DECISIONS.md` の D20)と計画(`migration/PLAN.md`)に従う
 - 範囲: dwg7・hfu の各プロジェクトが独立に得た、技術と運用の知見のうち、**複数のプロジェクトにまたがって使えるもの**。

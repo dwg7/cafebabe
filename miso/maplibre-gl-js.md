@@ -1,6 +1,6 @@
 # /system-record/instance
 - name: maplibre-gl-js(cafebabe のテーマツリー)
-- concept-version: miso コンセプト(`dwg7/miso` の CONCEPT.md)2026-11-07 版(`dwg7/miso` の HEAD `a0a63d4` に固定。仕様は暫定なので、中核の不変条件だけに依存する)
+- concept-version: miso コンセプト(`dwg7/miso` の CONCEPT.md)2026-11-14 改訂版と FORMAT.md(暫定、2026-11-14 初版)(`dwg7/miso` の HEAD `4f082ea` に固定。2026-11-30 に `a0a63d4` から上げた(hfu さんの判断 K1)。仕様は暫定なので、中核の不変条件だけに依存する)
 - 状態: **試行中(段階 2 の B1)**。正本は、まだ旧構造(`patterns/maplibre-gl-js-*.md`)。親はメインツリー(`cafebabe:/themes/maplibre-gl-js`)
 - 範囲: MapLibre GL JS を使う地図について、dwg7・hfu の各プロジェクトが実地で得た知見。版の選び方とバンドラ、レンダリングとスタイル、
   データの配信、埋め込みと UI、出力と自動化での検証
