@@ -237,7 +237,17 @@ cross-session連携用の一時的な情報(セッションは任務終了でア
 - `stars` — タイルサーバー(stars.optgeo.org)のゲートキーパー。2026-09-07追記:
   stars.optgeo.org自体の監視ダッシュボードもOpen MCT(CDN読み込み)で構築中——
   `patterns/open-mct.md`のカスタムtype/Provider構造/Telemetry API回避の設計助言を
-  提供した(5番目のOpen MCT利用プロジェクトとして今後の実例に注目)
+  提供した(5番目のOpen MCT利用プロジェクトとして今後の実例に注目)。
+  **追記(2026-11-29、starsの`docs/KNOWN_FACTS.md`で確認)**: starsの一次情報源は`DECISIONS.md`ではなく
+  `docs/KNOWN_FACTS.md`。ダッシュボードは完成し`https://hfu.github.io/stars/`で公開(Open MCTのobject/view、
+  自前SVG)。ホストはRaspberry Pi 4(8GB)。Cloudflareが`/catalog`・スタイル・タイルを最大4時間キャッシュする
+  (`max-age=14400`)。2026-11-28から全国1ファイルの`bvmap-koicha`を配信し、`bvmap-koicha-starlight`はそれを読む
+  (`bvmap-koicha-hokkaido`・`-tokyo`は2026-12-18ごろまでの移行期間に残す予定)
+  **照合(2026-11-29、stars本人)**: 上の記述と、cafebabeが送った10点の理解は、すべて正しいとstarsが確認した
+  (本番とhfu/stars mainに照らして)。補足: 本番の事実は`KNOWN_FACTS.md`の**A節**(B節以降は目標の設計)。
+  全国ファイル(21.8 GB)は11-27に置かれ、`bvmap-koicha-starlight`の切り替えは11-28(hfu/stars#19)。
+  `-hokkaido`・`-tokyo`の削除は、その時点でのhfuさんの確認が要る**予定**で、確約ではない。`/catalog`は
+  ソース52・スタイル10・スプライト4(bvmap-nightsky、dorayaki-*の点群ソースを含む)。OSはDebian trixie
 - `plateau-mago-implicit` — PLATEAU 3D Tiles実験(CesiumJS専用方針)
 - `vientiane-planning-map` — ヴィエンチャンのゾーニング地図(height-coverageの姉妹プロジェクト)
 - `claude-mct` — Open MCTベースのエージェント活動可視化ダッシュボード(hfu/claude-mct、
