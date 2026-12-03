@@ -49,10 +49,10 @@
 # /patterns/maplibre-gl-js/version-by-bundler
 - title: バージョン選定はバンドラの有無で決まる
 - status: normative
-- generality: 一般則(**推奨**: バンドラ使用時はv6以降の最新版を推奨。hfuさん承認、2026-09-03、claude-mct実施のD6サーベイより)
-- approved: hfuさん、2026-09-03(claude-mct実施のD6サーベイの推奨。旧構造のタグに記録)
+- generality: 一般則(**推奨**: バンドラ使用時はv6以降の最新版を推奨。hfuさん承認、2026-09-03、claude-mct実施のD6サーベイより。**2026-12-04に更新**: バンドラの有無にかかわらずv6を主流にする。末尾の訂正を参照)
+- approved: hfuさん、2026-09-03(claude-mct実施のD6サーベイの推奨)。2026-12-04に更新(v6を主流にする。本文末尾の訂正)
 - evidence: 実例6件(各プロジェクトの版の固定)
-- freshness: MapLibreの新しい版が出たら確かめ直す。v6のUMD廃止は、cafebabeがunpkgで確認(2026-11-13、6.18.0で`.js`が404)
+- freshness: MapLibreの新しい版が出たら確かめ直す。最終確認 2026-12-04(6.20.0、バンドラなしでCDNから読み、GeoJSONの描画をcafebabeが内蔵ブラウザで確認。範囲は本文の訂正)
 - renamed-from: `patterns/maplibre-gl-js-rendering.md` の「バージョン選定はバンドラの有無で決まる」
 
 ## 状況
@@ -73,6 +73,15 @@ ESモジュール専用になった。`unpkg.com/maplibre-gl@6.6.0/dist/maplibre
 - `sas0` — `maplibre-gl@5.24.0`固定。「ビルドステップなし」というアーキテクチャ制約(D1)のため
 - `zukaku` — v6へESM移行済み(`<script type="module">` + `import { Map } from ".../maplibre-gl.mjs"`)
 - `height-coverage` — v6のESM専用化を確認、書き換え必須と認識
+
+**訂正(2026-12-04、hfuさんの方針・承認)**: 上の「バンドラなし → v5系またはv4に留める」は、推奨しない。
+**バンドラの有無にかかわらず、v6(最新版)を主流にする。**
+- バンドラなし: `<script type="module">`で`dist/maplibre-gl.mjs`を読む。cafebabeが、6.20.0をunpkgとjsDelivrから
+  直接読み、`setWorkerUrl`なしでGeoJSONが描画されることを内蔵ブラウザで確かめた(2026-12-04。ベクタタイル・
+  他のブラウザ・手元にファイルを置く構成は未確認)。
+- バンドラあり: `setWorkerUrl`でワーカーのURLを明示する(`maplibre-gl-js-embedding.md`のv6の節)。
+- 既存のv5・v4固定のプロジェクトに、移行を求めるものではない。移行する場合は、UMD廃止に伴う書き換えが要る。
+- 見出しの「バンドラの有無で決まる」は、読み込み方(ESMとワーカーURLの扱い)がバンドラの有無で変わる、と読む。
 
 # /patterns/maplibre-gl-js/globe-and-fill-extrusion
 - title: globe投影とfill-extrusionレイヤーの組み合わせは危険
@@ -407,7 +416,7 @@ MapLibre GL JSが自動的に表示する。実装コストがゼロになる。
 - title: Overture buildingsのPMTiles(stars配信)を、タイル単位で集計するときの注意(未確定)
 - status: open
 - generality: 個別事情(cvalda。実測は1か所で、原因の切り分けは未了)
-- evidence: 単一事例(cvaldaの報告。notesは未push)。解決は未確定と本文に書かれている
+- evidence: 単一事例(cvalda)。2026-11-29に cafebabe が cvalda の notes/stage6.md を読んで測定結果を本文に追記した。cafebabeは再現していない
 - renamed-from: `patterns/maplibre-gl-js-data-serving.md` の「Overture buildingsのPMTiles(stars配信)を、タイル単位で集計するときの注意(未確定)」
 
 ## 状況
@@ -425,10 +434,90 @@ z15のタイルは404。**タイルごとに数えると二重に数える**可�
 重複の中身(切断か全体か)を確かめる。cafebabeは、この実測を再現していない。
 
 ## 実例
-- `cvalda`(報告のみ。`notes/`は未push。cafebabeが確かめたのは、タイル(14/14625/6016)が約1.18MBのMVTであることと、
+- `cvalda`(当初は報告のみで`notes/`は未push。2026-11-29に`notes/stage6.md`を読んだ。cafebabeが確かめたのは、タイル(14/14625/6016)が約1.18MBのMVTであることと、
   TileJSONのmaxzoomが14であること)
 - 関連: `doverture`は、Overtureとbvmapを比べるとき、件数比と面積比で読みが変わると注意している
   (`dwg7/doverture`のREADME、D31)
+
+**追記(2026-11-29、cvaldaの`notes/stage6.md`(2026-11-22)をcafebabeが読んで)**: 上の未測定の点は、cvaldaが測った。
+- Overture(z14、extent 4096): z14の境界付近の建物は、同じ`id`で両方のタイルに入り、その**4〜6割は形が違う**
+  (片方または両方がbufferの端で切れている)。例: 14625/6016の東の境界で、両方にある226件のうち同一125件、違う101件。
+  「コピーの外接矩形の中心」で持ち主を決める旧規則は、1つのコピーしか見ないので、境界沿いで建物を二重に(しかも
+  部分のまま)出していた。
+- **bvmap-koicha(z16、extent 8192)にも同じ欠陥がある**。タイルにbuffer(最大160/8192)があり、境界付近の建物は、
+  両方に丸ごと入るか、互いに重なる2つの部分に切れて入る。3×3ブロックで、つなぎ合わせると建物数は12.7〜17.9%減った。
+- cvaldaの解決: 近隣のタイルも読み、Overtureは同じ`id`のコピーを、koichaは**別のタイルどうしで重なる**部分を、
+  正確な和(union)でつないでから、つないだ建物の外接矩形の中心で持ち主を1つに決める(接しているだけではつながない
+  ので、壁を共有する2棟は2棟のまま)。検査で、二重に出る`id`は0件。
+- 描画には影響しない(MapLibreは描くときにタイルで切り取る)。影響するのは、タイル単位の**集計と書き出し**。
+- cafebabeの解釈: 「タイルのbufferの中の地物を、タイルごとに数えると二重に数える」は、配信元(stars)やデータ
+  (koicha・Overture)に依らず、ベクタタイルを集計に使うとき一般に起きる。ただし実例はcvaldaの1件で、cafebabeは
+  再現していない。タグは個別事情のまま
+
+# /patterns/maplibre-gl-js/mlt-on-martin
+- title: MLTのPMTilesをMartinで配るときは、PMTilesの圧縮を「なし」にする。複合ソースはMLTを再符号化しない
+- status: reported
+- generality: 個別事情(stars。Martin 1.14.0での観察)
+- evidence: stars の記録と報告、cvaldaの確認。cafebabeは再現していない。範囲は本文の追記
+- renamed-from: `patterns/maplibre-gl-js-data-serving.md` の「MLTのPMTilesをMartinで配るときは、PMTilesの圧縮を「なし」にする。複合ソースはMLTを再符号化しない」
+
+## 状況
+MLT(MapLibre Tile、`application/vnd.maplibre-tile`、PMTilesのtile type 6)のPMTilesを、Martinで配信する場面。
+
+## 問題
+- PMTilesのタイルを gzip・brotli・zstd で圧縮すると、Martin 1.14.0 は MLT を読めない(「not yet supported」)。
+- 複数の地域ファイルを1つのスタイルで使うために、Martinの複合ソース(パスにIDをカンマでつなぐ)を使うと、
+  タイルが作り直されるのか、TileJSONがどう見えるのかが分からない。
+
+## 解決
+- MLTのPMTilesは、タイルの圧縮を「なし」で作る(内部のディレクトリは gzip でよい)。
+- 複合ソースは、重ならない地域どうしならMLTでも使える。タイルはバイト単位で同じまま返り、content type も
+  `application/vnd.maplibre-tile` のまま。ただし複合ソースのTileJSONの`vector_layers`は、ソースの数だけ同じレイヤ名が
+  重複して並ぶ(描画には影響しないが、レイヤ数を数えるときに注意)。
+
+## 実例
+- `stars` — 複合ソース `bvmap-koicha-hokkaido,bvmap-koicha-tokyo` で、4件のタイルが単独ソースとバイト単位で一致することを
+  starsが測った(2026-10-24)。MLT+圧縮が読めない点は`bvmap-koicha`のセッションの報告で、**starsは確かめていない**と
+  記録している。出典: `hfu/stars`の`docs/KNOWN_FACTS.md`(cafebabeが2026-11-29に読んだ。cafebabeは再現していない)。
+  その後、2026-11-28に全国1ファイルの`bvmap-koicha`(tile type 6、圧縮なし)に切り替え、複合ソースは使わなくなった
+  **追記(2026-11-29、starsに照合)**: starsが確かめられるのは、配っているMLT(`bvmap-koicha*`、`dorayaki-*`)が
+  すべてタイルの圧縮「なし」で、Martinがそのまま通すことまで。「なし」が**必須か**は、starsは試していない。
+  全国ファイルのヘッダは、tile type 6・タイルの圧縮なし・内部の圧縮gzip・z3〜16(starsが読んだ)
+- `cvalda` — 北海道内の6タイル(z14〜16)で、全国の`bvmap-koicha`と`bvmap-koicha-hokkaido`がバイト単位で一致した
+  (どちらもMLT。cvaldaの確認、2026-11-29)。地域ファイルから全国ファイルへ切り替えても、北海道内のタイルの中身は
+  変わらないことの裏付け(6タイルのみ)
+
+# /patterns/maplibre-gl-js/martin-serving-behaviour
+- title: Martinの配信の細かな挙動(1.14、stars の観察)。スタイルは再直列化され、欠けたタイルは範囲内で204
+- status: reported
+- generality: 個別事情(stars。Martin 1.14.0での観察)
+- evidence: 単一事例(starsの報告、2026-11-29)。cafebabeは確かめていない
+- renamed-from: `patterns/maplibre-gl-js-data-serving.md` の「Martinの配信の細かな挙動(1.14、stars の観察)。スタイルは再直列化され、欠けたタイルは範囲内で204」
+
+## 状況
+Martinで配るスタイル・TileJSON・タイルを、元のファイルや期待と照らして確かめる場面(配信の検査、キャッシュ、
+クライアントのエラー処理)。
+
+## 問題
+- 配信されたスタイルを、元のファイルとバイト単位で比べると、一致しない。
+- TileJSONの`tiles`の雛形に、何が入るかが分からないと、キャッシュを避けるクエリの扱いを誤る。
+- タイルが無いときの応答が、場所によって違う。
+
+## 解決
+- スタイルの照合は、JSONとして比べる(Martinは再直列化するので、JSONとしては等しいが、バイト単位では違う)。
+- TileJSONは、リクエストのクエリ(例: `?cb=`)を`tiles`の雛形に写す。キャッシュを避けるクエリが、タイルの
+  URLにも伝わることを前提にする。
+- ズームの範囲内で無いタイルは204、範囲外は404が返る。404をエラーとして扱う検査は、範囲内の欠けを見逃す。
+- MLTは tile_type 6 として配られる。
+- 監視しているディレクトリに新しい`.pmtiles`を置くと、fs-watchで再起動なしに登録される。再起動が要るのは、
+  `config.yaml`で新しいソースIDを足すときと、新しいスタイルのファイルを足すときだけ。`sprites.paths`の
+  ディレクトリは、起動前に存在している必要がある。
+- 性能の目安(Raspberry Pi 4、1 Gb/sのLANで直結): ラスタのPMTilesは回線で頭打ち(約112 MB/s)。ベクタ(bvmap)は
+  CPUで頭打ち(約290〜420 rps)。
+
+## 実例
+- `stars` — 上のすべて。2026-11-29時点で、`/catalog`にソース52・スタイル10・スプライト4。starsの報告
+  (cross-session、2026-11-29)。cafebabeは確かめていない
 
 # /patterns/maplibre-gl-js/collapsible-panel
 - title: 左上パネルは折りたたみ可能にする

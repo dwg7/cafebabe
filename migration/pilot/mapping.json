@@ -246,9 +246,9 @@
    "tree": "maplibre-gl-js",
    "path": "/patterns/maplibre-gl-js/version-by-bundler",
    "status": "normative",
-   "approved": "hfuさん、2026-09-03(claude-mct実施のD6サーベイの推奨。旧構造のタグに記録)",
+   "approved": "hfuさん、2026-09-03(claude-mct実施のD6サーベイの推奨)。2026-12-04に更新(v6を主流にする。本文末尾の訂正)",
    "evidence": "実例6件(各プロジェクトの版の固定)",
-   "freshness": "MapLibreの新しい版が出たら確かめ直す。v6のUMD廃止は、cafebabeがunpkgで確認(2026-11-13、6.18.0で`.js`が404)"
+   "freshness": "MapLibreの新しい版が出たら確かめ直す。最終確認 2026-12-04(6.20.0、バンドラなしでCDNから読み、GeoJSONの描画をcafebabeが内蔵ブラウザで確認。範囲は本文の訂正)"
   },
   {
    "file": "patterns/maplibre-gl-js-rendering.md",
@@ -369,7 +369,23 @@
    "tree": "maplibre-gl-js",
    "path": "/patterns/maplibre-gl-js/overture-buildings-tile-duplicates",
    "status": "open",
-   "evidence": "単一事例(cvaldaの報告。notesは未push)。解決は未確定と本文に書かれている"
+   "evidence": "単一事例(cvalda)。2026-11-29に cafebabe が cvalda の notes/stage6.md を読んで測定結果を本文に追記した。cafebabeは再現していない"
+  },
+  {
+   "file": "patterns/maplibre-gl-js-data-serving.md",
+   "match": "MLTのPMTilesをMartinで配る",
+   "tree": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/mlt-on-martin",
+   "status": "reported",
+   "evidence": "stars の記録と報告、cvaldaの確認。cafebabeは再現していない。範囲は本文の追記"
+  },
+  {
+   "file": "patterns/maplibre-gl-js-data-serving.md",
+   "match": "Martinの配信の細かな挙動",
+   "tree": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/martin-serving-behaviour",
+   "status": "reported",
+   "evidence": "単一事例(starsの報告、2026-11-29)。cafebabeは確かめていない"
   },
   {
    "file": "patterns/maplibre-gl-js-embedding.md",
