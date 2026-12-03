@@ -12,7 +12,7 @@
 ## バージョン選定はバンドラの有無で決まる
 
 **タグ**: 一般則(**推奨**: バンドラ使用時はv6以降の最新版を推奨。hfuさん承認、2026-09-03、
-claude-mct実施のD6サーベイより)
+claude-mct実施のD6サーベイより。**2026-12-04に更新**: バンドラの有無にかかわらずv6を主流にする。末尾の訂正を参照)
 
 **状況(Context)**
 MapLibre GL JSのバージョンを選ぶとき。
@@ -32,6 +32,15 @@ ESモジュール専用になった。`unpkg.com/maplibre-gl@6.6.0/dist/maplibre
 - `sas0` — `maplibre-gl@5.24.0`固定。「ビルドステップなし」というアーキテクチャ制約(D1)のため
 - `zukaku` — v6へESM移行済み(`<script type="module">` + `import { Map } from ".../maplibre-gl.mjs"`)
 - `height-coverage` — v6のESM専用化を確認、書き換え必須と認識
+
+**訂正(2026-12-04、hfuさんの方針・承認)**: 上の「バンドラなし → v5系またはv4に留める」は、推奨しない。
+**バンドラの有無にかかわらず、v6(最新版)を主流にする。**
+- バンドラなし: `<script type="module">`で`dist/maplibre-gl.mjs`を読む。cafebabeが、6.20.0をunpkgとjsDelivrから
+  直接読み、`setWorkerUrl`なしでGeoJSONが描画されることを内蔵ブラウザで確かめた(2026-12-04。ベクタタイル・
+  他のブラウザ・手元にファイルを置く構成は未確認)。
+- バンドラあり: `setWorkerUrl`でワーカーのURLを明示する(`maplibre-gl-js-embedding.md`のv6の節)。
+- 既存のv5・v4固定のプロジェクトに、移行を求めるものではない。移行する場合は、UMD廃止に伴う書き換えが要る。
+- 見出しの「バンドラの有無で決まる」は、読み込み方(ESMとワーカーURLの扱い)がバンドラの有無で変わる、と読む。
 
 ---
 
