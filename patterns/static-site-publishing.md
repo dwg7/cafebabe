@@ -29,6 +29,13 @@ hfuさんが挙げた理由は2つ: (1) **1ファイルにすることで回避�
 ([`maplibre-gl-js-embedding.md`](maplibre-gl-js-embedding.md)の2026-11-13の追記参照)。
 タイルなどのデータも別ファイルになる。
 
+**訂正(2026-12-04、hfuさん承認)**: 上の「MapLibre GL JS 6のワーカーは別ファイルでなければならない」は、古い。
+`cvalda`が、ワーカーを`?raw`で文字列として取り込み、`Blob`→`URL.createObjectURL`→`setWorkerUrl`とすることで、
+ワーカーも含めた1ファイルで動いたと報告した(2026-11-21。maplibre-gl 6.19.0、Vite 8、ローカル配信とブラウザペイン
+のみ。GitHub Pages・実機は未確認。cafebabeはこの方法を再現していない)。ワーカーが自己完結の6.13.0以降でだけ
+成り立つ。ワーカーを隣に置く形は、引き続き使える(上の`dorayaki`)。詳しくは
+[`maplibre-gl-js-embedding.md`](maplibre-gl-js-embedding.md)の2026-11-21の追記。
+
 **他の選択との関係**: `dwg7/miso-geo`と`dwg7/doverture`は、Viteのハッシュつき資産(`assets/…-<hash>.js`)
 を使っている。これらは各プロジェクトの独立した選択で、この推奨より前のもの。既存のサイトを
 作り直すことまでは求めていない(cafebabeの理解。hfuさんには未確認)。
