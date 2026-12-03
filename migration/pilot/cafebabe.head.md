@@ -1,6 +1,6 @@
 # /system-record/instance
 - name: cafebabe(メインツリー)
-- concept-version: miso コンセプト(`dwg7/miso` の CONCEPT.md)2026-11-14 改訂版と FORMAT.md(暫定、2026-11-14 初版)(`dwg7/miso` の HEAD `4f082ea` に固定。2026-11-30 に `a0a63d4` から上げた(hfu さんの判断 K1)。仕様は暫定なので、中核の不変条件だけに依存する)
+- concept-version: miso コンセプト(`dwg7/miso` の CONCEPT.md)2026-11-14 改訂版と FORMAT.md(暫定、2026-11-14 初版)(`dwg7/miso` の HEAD `ff60f5d` に固定。2026-11-30 に `a0a63d4` から `4f082ea` へ、2026-12-04 に `ff60f5d` へ上げた(hfu さんの判断)。仕様は暫定なので、中核の不変条件だけに依存する)
 - 状態: **試行中(段階 1)**。正本は、まだ旧構造(`patterns/`)。この木は、ブランチ `miso-pilot` の上の試作で、
   移行の決定(`DECISIONS.md` の D20)と計画(`migration/PLAN.md`)に従う
 - 範囲: dwg7・hfu の各プロジェクトが独立に得た、技術と運用の知見のうち、**複数のプロジェクトにまたがって使えるもの**。
@@ -19,6 +19,7 @@
 - 実行環境の型: コードエージェント型(ファイルを直接読み書きする)。チャット型で持ち出す場合は、テーマツリーを 1 つずつ渡す
 - 正本: この `.md` ファイル(切り替えのあと)。全体を 1 つに結合した版は作らない
 - 機微情報: 含まない。PRIVATE なリポジトリは、名前・URL・技術構成の一言要約まで
+- 公開範囲: 公開(公開リポジトリ dwg7/cafebabe に置く。hfu さんの承認、2026-12-04)
 
 # /system-record/agent-contract
 - status: derived(cafebabe が案として定めた取り決め。hfu さんの承認の記録はない)

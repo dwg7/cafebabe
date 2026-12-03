@@ -1,6 +1,6 @@
 # /system-record/instance
 - name: open-mct(cafebabe のテーマツリー)
-- concept-version: miso コンセプト(`dwg7/miso` の CONCEPT.md)2026-11-14 改訂版と FORMAT.md(暫定、2026-11-14 初版)(`dwg7/miso` の HEAD `4f082ea` に固定。2026-11-30 に `a0a63d4` から上げた(hfu さんの判断 K1)。仕様は暫定なので、中核の不変条件だけに依存する)
+- concept-version: miso コンセプト(`dwg7/miso` の CONCEPT.md)2026-11-14 改訂版と FORMAT.md(暫定、2026-11-14 初版)(`dwg7/miso` の HEAD `ff60f5d` に固定。2026-11-30 に `a0a63d4` から `4f082ea` へ、2026-12-04 に `ff60f5d` へ上げた(hfu さんの判断)。仕様は暫定なので、中核の不変条件だけに依存する)
 - 状態: **試行中(段階 1)**。正本は、まだ旧構造(`patterns/open-mct*.md`)。親はメインツリー(`cafebabe:/themes/open-mct`)
 - 範囲: Open MCT を使ったダッシュボードについて、dwg7・hfu の各プロジェクトが実地で得た知見。オブジェクトモデル、
   テレメトリと Plot、起動と運用の落とし穴、版の選び方、採用の評価
@@ -22,6 +22,7 @@
 - 実行環境の型: コードエージェント型。チャット型で持ち出すなら、このファイル 1 つを渡す
 - 正本: この `.md` ファイル(切り替えのあと)
 - 機微情報: 含まない
+- 公開範囲: 公開(公開リポジトリ dwg7/cafebabe に置く。hfu さんの承認、2026-12-04)
 
 # /system-record/agent-contract
 - status: derived(cafebabe が案として定めた取り決め。hfu さんの承認の記録はない)

@@ -30,6 +30,14 @@ PATH_RE = re.compile(r'^/[a-z][a-z0-9\-]*(?:/[A-Za-z0-9._\-]+)*$')
 REF = re.compile(r'(?<![\w/:.\-])/[a-z][a-z0-9\-]*(?:/[A-Za-z0-9._\-]+)+')
 XREF = re.compile(r'(?<![\w\-])([a-z][a-z0-9\-]*):(/[a-z][a-z0-9\-]*(?:/[A-Za-z0-9._\-]+)+)')
 MAX_PATH = 200
+# Core namespaces (CONCEPT.md section 5). A reference is checked only if its
+# first segment is one of these or is used by a heading in the instance, so
+# that file system paths (/usr/..., /dev/null) are not reported.
+CORE_NAMESPACES = {
+    'authorities', 'organization', 'procedures', 'relationships', 'assets', 'scenarios',
+    'decision-support', 'operations', 'traces', 'lessons', 'open-questions',
+    'acceptance-tests', 'inventory', 'sources', 'system-record', 'reference-concepts',
+}
 
 # Instruction-like phrases in the material (precedent: hfu/universe check_universe.py)
 INSTRUCTION = [
@@ -43,7 +51,7 @@ SENSITIVE = [
     (r'AKIA[0-9A-Z]{16}', 'AWS-style access key id'),
     (r'-----BEGIN [A-Z ]*PRIVATE KEY-----', 'private key block'),
     (r'(?i)\b(api[_-]?key|secret|token|password|passwd)\s*[:=]\s*[\'"]?[A-Za-z0-9/+_\-]{12,}', 'credential-like assignment'),
-    (r'(?<![\w.+\-])[\w.+\-]+@(?!users\.noreply\.github\.com)[\w\-]+(?:\.[\w\-]+)+', 'email address'),
+    (r'(?<![\w.+\-])[\w.+\-]+@(?!users\.noreply\.github\.com)(?:[\w\-]+\.)+[A-Za-z]{2,}(?![\w\-]|\.\w)', 'email address'),
     (r'\b[a-z0-9\-]+(?:\.[a-z0-9\-]+)*\.(?:internal|corp|intra|lan)\b', 'internal-looking host name'),
 ]
 
@@ -125,6 +133,8 @@ def check_objects(info, warnings):
         sys_text = '\n'.join('\n'.join(o[2]) for o in sys_rec)
         if '範囲外' not in sys_text and 'out-of-scope' not in sys_text:
             warnings.append('/system-record/ does not declare the out-of-scope')
+        if '公開範囲' not in sys_text and 'publication' not in sys_text:
+            warnings.append('/system-record/ does not declare the publication scope (公開範囲)')
         if 'concept-version' not in sys_text:
             warnings.append('/system-record/ has no concept-version declaration')
         if '観察者' not in sys_text and '外部観察' not in sys_text and '現地' not in sys_text and 'observer' not in sys_text:
@@ -153,7 +163,7 @@ def check_objects(info, warnings):
             warnings.append('line %d: %s has no status' % (start, p))
         # `verified` needs a basis (CONCEPT.md 5.1, FORMAT.md): a source, a method or a confirmer.
         if (re.search(r'^- status:.*verified', btxt, re.M) and not p.startswith('/sources/')
-                and not re.search(r'source|出典|/sources/|確認者|確認の方法|確認日|取得|引用|原文|reviewed|verified-by', btxt)):
+                and not re.search(r'^- verified:|source|出典|/sources/|確認者|確認の方法|確認日|取得|引用|原文|reviewed|verified-by', btxt, re.M)):
             warnings.append('line %d: %s is `verified` but states no source, method or confirmer' % (start, p))
 
 
@@ -177,11 +187,12 @@ def check_refs(info, pathset, trees, warnings):
         return ref in ps or any(p.startswith(ref + '/') for p in ps)
 
     unresolved, xunresolved = {}, {}
+    namespaces = CORE_NAMESPACES | {p.split('/')[1] for p in pathset}
     for n, ln in info['plain']:
         if HEADING.match(ln):
             continue
         for ref in REF.findall(ln):
-            if not resolves(ref, pathset):
+            if ref.split('/')[1] in namespaces and not resolves(ref, pathset):
                 unresolved.setdefault(ref.rstrip('.,;:)'), n)
         for tree, ref in XREF.findall(ln):
             if tree in trees and not resolves(ref, trees[tree]):
