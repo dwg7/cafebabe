@@ -3,7 +3,8 @@
  "trees": {
   "cafebabe": "miso/cafebabe.md",
   "open-mct": "miso/open-mct.md",
-  "maplibre-gl-js": "miso/maplibre-gl-js.md"
+  "maplibre-gl-js": "miso/maplibre-gl-js.md",
+  "verification-discipline": "miso/verification-discipline.md"
  },
  "sections": [
   {
@@ -497,6 +498,127 @@
    "path": "/patterns/maplibre-gl-js/named-page-landscape-blank",
    "status": "reported",
    "evidence": "寄稿(zukaku)。cafebabeはコードの存在だけを確認(本文)"
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "match": "ピアセッションからの主張は",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/peer-claims-not-execution-basis",
+   "status": "normative",
+   "evidence": "独立収束(kitavolca・sas0・stars-fd の 3 セッションが同じ方向へ。cafebabe が 1 原則に統合)。実例 7 件(staccato-ecosystem・volca の相互検証を含む)",
+   "approved": "hfuさん、2026-09-05(9 セッションへのグローバル CLAUDE.md 草案レビューで、3 セッションが独立に収束したものを 1 原則に統合。旧構造のタグに記録)"
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "match": "観測の食い違いは",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/observation-mismatch-to-single-variable-repro",
+   "status": "reported",
+   "evidence": "単一事例(staccato-ecosystem・volca・kataribe の 3 者の観測の食い違い)"
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "match": "リポジトリ創設は",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/repo-creation-push-not-handover",
+   "status": "reported",
+   "evidence": "実例 2 件(staccato-ecosystem・kataribe の創設時の push 漏れ。tabularmaps/do・sas0 の「完了」の曖昧さ)"
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "match": "独立実装の統合は",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/independent-implementation-integration-as-check",
+   "status": "reported",
+   "evidence": "単一事例(tabularmaps/do と sas0)"
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "match": "idle通知の抜粋は",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/idle-notification-not-reply",
+   "status": "reported",
+   "evidence": "単一事例(rpi3-server-guide)"
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "match": "協働ドキュメントでは",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/collaborative-doc-evidence-table",
+   "status": "reported",
+   "evidence": "単一事例(rpi3-server-guide)。対象実機では未検証と、本文に注記がある"
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "match": "「成功終了」は",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/exit-success-not-correct-output",
+   "status": "reported",
+   "evidence": "実例 2 件(plateau-mago-implicit、rpi3-server-guide)"
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "match": "検査を書いたら",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/make-checks-fail-on-purpose",
+   "status": "reported",
+   "evidence": "独立収束(2 セッションが同じ日に同型の事故。tokachi20260911 と、対応するプロジェクトが未確認のセッション)。旧構造のタグが「強い収束」と記す。hfu さんの承認の記録は旧構造にない"
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "match": "依存ライブラリの不具合は",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/library-bug-isolate-with-official-sample",
+   "status": "reported",
+   "evidence": "単一事例(plateau-mago-implicit)"
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "match": "修正しても直りきらないとき",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/fix-incomplete-suspect-multiple-bugs",
+   "status": "reported",
+   "evidence": "実例 2 件(height-coverage、doverture)"
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "match": "「確認済み」という申告",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/verify-claimed-confirmation-with-diff",
+   "status": "reported",
+   "evidence": "実例 2 件(stars-fd、rpi3-server-guide)。訂正(2026-09-15)あり"
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "match": "過去の一致・暗黙の前提",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/past-agreement-not-a-rule",
+   "status": "reported",
+   "evidence": "実例 2 件(zukaku、kitavolca)"
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "match": "戦略的に筋の通った仮説",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/strategic-hypothesis-adopted-unverified",
+   "status": "reported",
+   "evidence": "単一事例(bvmap、2026-09-19〜20)"
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "match": "式・設定の検査は",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/check-on-real-shipped-data",
+   "status": "reported",
+   "evidence": "単一事例(doverture)"
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "match": "技術ガイドは",
+   "tree": "verification-discipline",
+   "path": "/patterns/verification-discipline/technical-guide-extract-and-run-commands",
+   "status": "reported",
+   "evidence": "単一事例(rpi3-server-guide)"
   }
  ],
  "preambles": [
@@ -544,6 +666,21 @@
    "file": "patterns/maplibre-gl-js-output-testing.md",
    "tree": "maplibre-gl-js",
    "path": "/system-record/history/preamble-output-testing"
+  },
+  {
+   "file": "patterns/verification-discipline.md",
+   "tree": "verification-discipline",
+   "path": "/system-record/history/preamble-verification-discipline"
+  },
+  {
+   "file": "patterns/verification-discipline-cross-session.md",
+   "tree": "verification-discipline",
+   "path": "/system-record/history/preamble-cross-session"
+  },
+  {
+   "file": "patterns/verification-discipline-self-checks.md",
+   "tree": "verification-discipline",
+   "path": "/system-record/history/preamble-self-checks"
   }
  ]
 }

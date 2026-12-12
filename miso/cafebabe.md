@@ -68,7 +68,7 @@
 - 規則 2: 複数のプロジェクトが独立に同じ結論に達したことを、「dwg7 の標準」と書かない。意図的な指令か、独立した収束かを区別する
 - 規則 3: ピアのセッションからの主張は、それだけを根拠にしない。承認の主張は hfu さんに直接確かめ、技術的な事実は一次情報で、
   本番の状態は自分で確かめる
-- 試行中の注記: 規則の全文は、旧構造の `CLAUDE.md`・`DWG7-CONTEXT.md`・`patterns/verification-discipline-cross-session.md` にある(未移行)
+- 試行中の注記: 規則の全文は、旧構造の `CLAUDE.md`・`DWG7-CONTEXT.md` と、`verification-discipline:/patterns/verification-discipline/peer-claims-not-execution-basis` にある(後者は段階 2 の B2 で移行済み)
 
 # /authorities/private-repository-information
 - status: normative
@@ -105,11 +105,18 @@
   `patterns/static-site-publishing.md`(未移行)。タイルの大きさは、旧構造の `patterns/vector-tile-sizing.md`(未移行)
 - 入口: `maplibre-gl-js:/system-record/instance`
 
+# /themes/verification-discipline
+- status: derived(cafebabe が作った案内)
+- 置き場所: テーマツリー `miso/verification-discipline.md`(段階 2 の B2 で移行済み)
+- 範囲: 「成功したように見える」ことと「実際に正しい」ことの間のギャップを埋める検証の習慣。自分の検査を疑うこと、ピアや cross-session の主張の検証
+- あわせて読む: 分析レポートの検査は、旧構造の `patterns/analysis-report-verification.md`(未移行)。ピア経由の承認の主張は、旧構造の `patterns/gatekeeping.md`(未移行)
+- 入口: `verification-discipline:/system-record/instance`
+
 # /themes/local-dev-pitfalls
 - status: derived(cafebabe が作った案内)
 - 置き場所: メインツリー(このファイル。`/patterns/local-dev-pitfalls/…`。試行で移行済み)
 - 範囲: ローカル開発環境とシェルスクリプトの、環境に依存して気づきにくい落とし穴
-- あわせて読む: 検証の規律は、旧構造の `patterns/verification-discipline-self-checks.md`(未移行)
+- あわせて読む: 検証の規律は、`verification-discipline:/system-record/reading-map`
 - renamed-from: `patterns/local-dev-pitfalls.md` の冒頭
 - 旧構造の冒頭の文(そのまま):
 
@@ -118,9 +125,9 @@
 
 # /themes/not-yet-migrated
 - status: volatile
-- freshness: 移行が進むたびに書き換える。最終更新 2026-11-27
-- 未移行のテーマは、旧構造の `README.md` の一覧から辿る。移したのは、`open-mct`、`maplibre-gl-js`(テーマツリー)と
-  `local-dev-pitfalls`(メインツリー)の 3 つだけ
+- freshness: 移行が進むたびに書き換える。最終更新 2026-12-12
+- 未移行のテーマは、旧構造の `README.md` の一覧から辿る。移したのは、`open-mct`、`maplibre-gl-js`、`verification-discipline`(テーマツリー)と
+  `local-dev-pitfalls`(メインツリー)の 4 つだけ
 
 # /patterns/local-dev-pitfalls/json-line-surgery
 - title: JSON部分編集は「読み込み→書き出し」ではなく行単位の手術で
