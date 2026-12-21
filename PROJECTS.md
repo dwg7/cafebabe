@@ -39,7 +39,9 @@
 | miso-geo | https://github.com/dwg7/miso-geo | 地誌(geographic documentation)を、Markdown(`## geometry`にGeoJSON)と小さなMapLibreビューアで書く試み。**旧称kcaim-geo**(2026-11-11時点でGitHub上の名前はmiso-geoに転送される)。CC0 1.0。2026-10-31作成 |
 | kcai-terrio | https://github.com/dwg7/kcai-terrio | `opengeos/terrio`を対象にしたkcaiのインスタンス。正本は`miso/terrio.md`で、terrioの版に追従して確かめ直す。CC0 1.0。2026-10-21作成 |
 | kcai-un-docs | https://github.com/dwg7/kcai-un-docs | 国連文書(UN80、OICT、安保理、UN-GGIM等)の地理空間に関わる踏み跡を集めるkcaiのインスタンス。CC0 1.0。2026-10-26作成 |
-| dorayaki | https://github.com/dwg7/dorayaki | 2次元の地図タイルでサーフェル(surfel)を運ぶ実験。Surfel Blockの形式、MLTのフレーム、MapLibre GL JS 6のデモ。CC0 1.0。2026-11-13新規参加(MapLibre 6のPages公開の照会で判明) |
+| dorayaki | https://github.com/dwg7/dorayaki | 2次元の地図タイルでサーフェル(surfel)を運ぶ実験。Surfel Blockの形式、MLTのフレーム、MapLibre GL JS 6のデモ。CC0 1.0。2026-11-13新規参加(MapLibre 6のPages公開の照会で判明) (**追記 2026-12-22**: 現在は長崎(約107 GB、face1)をEqualTiles A(正積緯度)で公開済み。前の一言は古い。しき・えしの回答による) |
+| mix | https://github.com/dwg7/mix | 各国の公式地形図を共通スキーマ yozora に写し、EqualTiles で配る実験。2026-12-22登録(本人が一言要約の公開に同意) |
+| michiyuki | https://github.com/dwg7/michiyuki | dorayaki系の道具。しきが一言要約の公開に同意(2026-12-22)。内容の詳細は未確認 |
 | cvalda | https://github.com/dwg7/cvalda | 北海道で、GSI bvmap系の建物(stars配信のbvmap-koicha-hokkaido)に写っていない建物を、Overture Mapsの建物でブラウザ上だけで補う地図ビューア兼書き出しツール。事前結合データは作らない。Vite+TypeScript+MapLibre GL JS、単一`index.html`、Pages配信。2026-11-20作成、2026-11-21新規参加(相談で判明) |
 | GeoServer on Raspberry Pi(`rpi-geoserver0`) | https://github.com/dwg7/rpi-geoserver0 (PRIVATE) | RPi3 + Ubuntu Server、ハードウェア限界の計測。姉妹プロジェクトkaga0とはOS選定が意図的に異なる。2026-09-13新規参加 |
 
@@ -77,6 +79,7 @@ Unicode CLDR地域識別子や日本の市町村等を、等面積セルの表�
 
 | プロジェクト | リポジトリ | 一言 |
 |---|---|---|
+| equat | https://github.com/hfu/equat | EqualTiles の読み書き。建物を切らない方式(hfu/equat#7)。2026-12-22登録([`fronts/equaltiles.md`](fronts/equaltiles.md)) |
 | kitavolca | https://github.com/hfu/kitavolca | 北海道火山図パイプライン(VBM+VLCM→PMTiles)。`dwg7 org`に同名のフォークがあるが2026-07-19で更新停止、本体はこちら(下記訂正参照) |
 | mapterhorn-japan-bridge | https://github.com/hfu/mapterhorn-japan-bridge | 標高データパイプラインの司令塔(決定ログ) |
 | mapterhorn | https://github.com/hfu/mapterhorn | パイプラインコード本体(`mapterhorn/mapterhorn`のフォーク) |

@@ -221,6 +221,30 @@ iframeでの埋め込みは、sandbox属性(`allow-same-origin`等)まわりの�
 
 ---
 
+## v6 をビルドなしで、通常のスクリプトの Open MCT と同じページで使う: 動的 import で読み、使う側で待つ
+
+**タグ**: 個別事情(sas0。実例1件、2026-12-22)
+
+**状況(Context)**
+バンドラを使わず、Open MCT 4.x を通常の`<script>`で読むページに、ESM のみの MapLibre v6 を入れる場面
+(v6 には UMD の`maplibre-gl.js`が無く、`.mjs`と`.css`だけ)。
+
+**問題/対立する力(Problem / Forces)**
+- `module`はクラシックスクリプトの**後**に実行される。Open MCT を起動する時点では`window.maplibregl`が無い。
+- ESM の SRI は`import`自体には付けられない。
+
+**解決(Solution)**
+- `window.READY = import('https://unpkg.com/maplibre-gl@6.23.0/dist/maplibre-gl.mjs').then(m => { window.maplibregl = m })`
+  とし、地図を描く側の先頭で`await`する。import の Promise を reject させて失敗表示を出す(待ち続けない)。
+- SRI は`<link rel="modulepreload" href="…" integrity="sha384-…" crossorigin>`に付ける。誤ったハッシュで実際に
+  ブロックされ、地図だけが失敗表示になり、ほかの計器は動き続けた(sas0 の実測の報告)。
+- 実クリックは検証できず、ハンドラを直接呼んだ。実測だが、実クリックの検証ではない、と本人が区別して書いている。
+
+**実例(Known uses)**
+- `sas0` — D87、コミット`ddfe865`(2026-12-21)。cafebabe は公開ページの`import()`・`modulepreload`・SRI を確認。
+  描画・ホバー等が v5 と同じ結果だったことは本人の報告。関連: [`static-site-publishing.md`](static-site-publishing.md)・
+  v6 を本流とする 2026-12-04 の記録
+
 ## MapLibre GL JS v6 をバンドラで取り込むなら`setWorkerUrl`を明示する
 
 **タグ**: 一般則

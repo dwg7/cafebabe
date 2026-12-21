@@ -137,3 +137,23 @@ zip末尾の中央ディレクトリを読み、各ファイルのヘッダー�
 
 **実例(Known uses)**
 - `plateau-juice` — `scripts/fetch-plateau.py`・`scripts/remote_zip.py`(D3、2026-10-02)
+
+---
+
+## `Math.min(...配列)`・`Math.max(...配列)`は、要素が十数万を超えると RangeError になる
+
+**タグ**: 一般則(実例1件、2026-12-22)
+
+**状況(Context)**
+タイル数が多い処理で、配列の最小・最大を`Math.min(...a)`/`Math.max(...a)`で求める場面。
+
+**問題/対立する力(Problem / Forces)**
+スプレッドは関数の引数として展開されるため、引数の数の上限(エンジン依存)を超えると RangeError で落ちる。
+小さなデータでは動くので、大規模データで初めて出る。しきの報告では約13万要素で起きた(未確認の数字)。
+
+**解決(Solution)**
+`reduce`やループで求める。
+
+**実例(Known uses)**
+- `dwg7/dorayaki` — PR #199「whole-or-nothing tile output, checked markers, no Math.min spread」
+  (2026-12-18マージ、cafebabe は PR の題を確認)

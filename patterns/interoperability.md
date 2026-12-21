@@ -81,3 +81,26 @@ do-surveyは`TabularMap.create`(描画コアのみ)をvendoringし、
 root=カスタムtype(概要ビューのみ)→組み込み`folder`→leaf=カスタムtype、という
 自前のツリーを構築した。「部品全体を組み込む」か「描画ロジックだけを借りて構造は
 自分で組む」かは、組み込み先の次元数・構造が部品の既定と合うかどうかで判断する。
+
+---
+
+## 規約の項目名は、似た名前の別の項目と取り違えると、静かに位置がずれる(EqualTiles の`lat`と`latitude`)
+
+**タグ**: 個別事情(EqualTiles。3プロジェクトが独立に踏んだ。2026-12-22)
+
+**状況(Context)**
+EqualTiles の`index.json`は、緯度の定義を`lat`("authalic"|"geodetic"。無ければ geodetic)で示す(SPEC §7、
+2026-12-20 から正積緯度が定義)。読む側が似た名前の`latitude`を見ていても、エラーは出ない。
+
+**問題/対立する力(Problem / Forces)**
+取り違えると、地図は描かれるが最大約14 km ずれる。同じ名前の別のキーが、別の文脈で使われていると起きる。
+
+**解決(Solution)**
+書く側が両方を持つ(dorayaki の長崎カタログは`lat: authalic`と`latitude: authalic`)、読む側が緯度の定義を
+明示的に検査する(mix の`tools/add_latitude_field.py`・`check_base_map_latitude.mjs`)。どちらも、独立に
+同じ事故を踏んだ後の対策で、dwg7 の標準規約ではない。
+
+**実例(Known uses)**
+- `mix`・`dorayaki`・`equat` — 3者が独立にこの取り違えを経験(各セッションの報告)。cafebabe が確認したのは、
+  dorayaki の公開カタログの両キーと、mix の検査コードの存在。NYC のカタログは geodetic のバンドルで、どちらも無い
+  (台帳: [`../fronts/equaltiles.md`](../fronts/equaltiles.md))

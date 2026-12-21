@@ -1,0 +1,48 @@
+# 前線: EqualTiles / equat(三層の台帳)
+
+作成 2026-12-22(D21)。cafebabe の台帳で、各プロジェクトの一次情報源の代わりではない。
+**確認済み**=cafebabe が一次情報で確かめた。**報告**=担当セッションの申告で未確認。境界は動くので、
+所有者と日付を残す。
+
+## 三層
+
+| 層 | 対象 | 所有・出所 |
+|---|---|---|
+| 外部技術 | HEALPix、PMTiles v3、MLT、MapLibre GL JS(v6 が本流)、Martin、Source Cooperative、Hugging Face/R2、OSM・Overture・国土地理院のデータ | 外部 |
+| 外部だが前線(同盟) | EqualTiles SPEC(`kenjiyoshidahome2026-bit/equaltiles`)、ortho-earth(同 org。WebGPU 地球儀) | Kenji Yoshida 氏 |
+| 自分の基礎技術 | equat(`hfu/equat`)、bvmapet(ベイカー)、michiyuki(`dwg7/michiyuki`)、stars/Martin、yozora スキーマ、cafebabe のパターン | hfu・dwg7 |
+| 自分の主題データ | mix(`dwg7/mix`)、dorayaki(`dwg7/dorayaki`。長崎 約107 GB)、ax(PRIVATE)、snow-hokkaido、cvalda ほか | dwg7・hfu |
+
+プラグイン`yuiseki/maplibre-gl-equaltiles`は外部(yuiseki 氏)。equat と mix は`f78f77f`(MIT)を複製して
+使う。PR #8(MIT→CC0)は、dwg7 org への移管の前提として **OPEN**(2026-12-22 確認)。
+
+## 追従する3つの上流(2026-12-22 時点)
+
+- **SPEC**: `e20f792`(12-20)で**正積緯度(authalic)が定義**。`index.json`の`lat`("authalic"|"geodetic"、
+  無ければ geodetic)と`ellipsoid`(WGS84 既定、GRS80)。12-21 に月は`"ellipsoid": "MOON"`(半径1737.4 km の
+  球)。DATA.md: 公開バンドルはすべて WGS84・authalic、12-20 前の geodetic は撤回、混在不可。§5(Vector)は
+  建物を切らず、代表点(面積重心)を含むタイルに丸ごと属させる。はみ出しの上限は SPEC に無い。確認済み(SPEC 読了、前回の窓)。
+- **プラグイン**: `f78f77f`(12-20)が`lat`/`ellipsoid`を読む。未解決 issue: #5 つないだ線が逆向きになりうる、
+  #6 ID なしの地物がプロパティ一致で統合される、#7 メルカトルのタイル構築が約6倍遅い。読み込む余白は
+  タイルあたり約6%(equat の報告、未計測)。
+- **ortho-earth**: SPEC の先を走る(月・火星・水星・金星の楕円体、12-21 のコミット)。参照実装の
+  `lib/healpix.ts`は geodetic のまま。正積の実装は ortho-earth の`packages/ortho-core/src/healpix.ts`と`ellipsoid.ts`。
+
+## 前線の摩擦と、すでに起きたこと
+
+- **`lat` と `latitude` のキー取り違え**(最大約14 km のずれ)を、mix・dorayaki・equat が独立に踏んだ。
+  dorayaki の長崎カタログは両方を持つ。NYC は geodetic バンドルで、どちらも無い(確認済み)。
+  mix は`tools/add_latitude_field.py`・`check_base_map_latitude.mjs`で防ぐ(確認済み)。
+- **建物の切り方**: equat は切らない(hfu/equat#7)。mix の bvmapet は、hfu/bvmapet#2 と mix#103 で
+  丸ごとモードと断片の結合を足した(報告、12-21)。
+- **Kenji 氏への3つの未調整の下書き**: equat の`documents/notes/proposal-to-kenji.md`(未送信、SPEC 変更前に作成)、
+  dorayaki の`kind: "surfels"`の issue(12-22 予定、hfuさんの了承待ち)、mix の`levels.step: 2`
+  (SPEC に無い。プラグインでの動作は未確認)。送る前に一本化するのが望ましい(cafebabe の提案)。
+- 重複する実装: 正積変換(dorayaki、mix=二分法、ortho-earth=ニュートン法)と、ベクタ→EqualTiles の焼き込み
+  (mix・equat)。統合は不要という見立て(12-20、hfuさんは当面現状維持)。共通の緯度の適合性テストは未決の提案。
+
+## 次に見るもの
+
+- PR #8 の行方と、プラグインの dwg7 への移管。
+- SPEC の建物のはみ出しの上限、`kind`/`levels.step`の扱い。
+- Kenji 氏への連絡の一本化(hfuさんの決心待ち)。
