@@ -108,6 +108,7 @@ cafebabe は、その知見を**誰か一人が所有するのではなく**、�
     等面積セルへの地理データ配置(カルトグラム的最適化)の方法論。dwg7とは別系統
     (tabularmaps org)だが横断的価値ありと判断し収録
 
+- **`fronts/`** — 開発の前線の台帳(cafebabe が参謀役として保つ。D21)。いまは[`fronts/equaltiles.md`](fronts/equaltiles.md)
 - **`ideas/`** — `patterns/`のsibling。**まだ誰も実装していない**が検討する価値のある技術的
   アイデアを置く場所(実装されたら`patterns/`へ昇格)。詳しくは[`ideas/README.md`](ideas/README.md)参照
 - **`DWG7-CONTEXT.md`** — dwg7組織そのものの文脈(ビジョン・カルチャー・技術方針・当面の

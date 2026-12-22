@@ -1,5 +1,16 @@
 # HANDOVER
 
+## 追記 2026-12-22(この下の 2026-11-13 の記述より新しい。書き直しは別途)
+
+- **役割(D21)**: cafebabe は作戦参謀。案は hfuさんに示し、決心を得てから担当エージェントへ伝える。
+  三層の台帳は[`fronts/equaltiles.md`](fronts/equaltiles.md)。
+- **miso 移行(D20)**: `miso-pilot`ブランチに`miso/`の試行(Open MCT・MapLibre GL JS・検証の規律)。段階2
+  (data-provenance・aerial-photogrammetry・小さいテーマ)は未着手。新規の寄稿は`main`の`patterns/`に先に入れ、
+  あとで`miso-pilot`へ取り込む(今回の追加分も未反映)。B2(検証の規律)の盲検の採点・記録は未了。
+- 今回`main`に入れたもの: D21、`fronts/`、PROJECTS(mix・michiyuki・equat)、パターンへの追記(描画の GPU 時間、
+  内部 API の名前変更、ノイズの床、ビルドなしの v6、スプレッドの上限、`lat`/`latitude`)。
+- 判断待ち(hfuさん): AX(PRIVATE)の登録と教訓の使用、`AGENTS.md`(未追跡)の出所、stars の`-hokkaido`/`-tokyo`削除。
+
 ## Status as of 2026-11-13
 
 パターン集は`patterns/`に39ファイル(テーマは26)。`PROJECTS.md`は約50件のリポジトリを収録

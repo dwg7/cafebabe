@@ -140,3 +140,45 @@ landscape要素の高さを`calc(210mm - 1mm)`のように、`@page`高さより
 - `maplibre-gl-atlas`(zukaku由来) — `src/strategy.ts`の`calc(${w}mm - 1mm)`(コメントに
   0.1mmでは再発・1mmで解消という二分探索の結果を記録、adr/0001追記・D13、
   2026-10-02。cafebabe側でコードの存在を確認)
+
+---
+
+## 版を上げたら、MapLibre の内部 API を読む検査が、エラーなく遅くなっていないか確かめる
+
+**タグ**: 個別事情(snow-hokkaido。実例1件、2026-12-22)
+
+**状況(Context)**
+地図の読み込み完了を待つために、`map.style.sourceCaches`や`_tiles`のような内部の構造を数える検査を持つ場面。
+
+**問題/対立する力(Problem / Forces)**
+MapLibre の内部の名前は、マイナー版の間でも変わる。5.6.0 → 5.24.2 で`sourceCaches`は`tileManagers`に、
+タイル表は`_tiles`から`_inViewTiles._tiles`に変わった。古い名前を読む検査は、例外にならず「数が増えない」
+ため、待ちが毎回上限(12秒)に当たるだけで、遅くなる形で壊れる。
+
+**解決(Solution)**
+版を上げるPRで、検査の所要時間も見る。新旧どちらの名前も読む書き方にしておく
+(`st.tileManagers || st.sourceCaches`、`c._tiles || (c._inViewTiles && c._inViewTiles._tiles)`)。
+
+**実例(Known uses)**
+- `snow-hokkaido` — 5.6.0 → 5.24.2・PMTiles 4.5.0 の更新(PR #31、2026-12-21マージ。cafebabe は差分と公開ページの版を確認。
+  再生速度とコンソールにエラーが無いことは本人の報告)
+
+---
+
+## 描画の差を測る前に、同じ条件で2回描いた差(ノイズの床)を測る
+
+**タグ**: 個別事情(dorayaki。実例1件、2026-12-22)
+
+**状況(Context)**
+描画の順序や設定を変えたとき、画面がどれだけ変わるかをピクセルで比べる場面。
+
+**問題/対立する力(Problem / Forces)**
+同じ順序で描き直しても、描画自体の揺らぎでピクセルが変わることがある。比べる前にその床を知らないと、
+差が「変えたことの効果」か「ただの揺らぎ」か分からない。
+
+**解決(Solution)**
+`sameOrder`(同じ順序で2回描いた差)と`reversed`(順序を逆にした差)を同時に出し、変化した画素の割合・
+8レベルを超えた割合・最大差の3つで見る。
+
+**実例(Known uses)**
+- `dwg7/dorayaki` — `scripts/render-views.mjs`の`pageOrder`(E068)。cafebabe はコードを確認

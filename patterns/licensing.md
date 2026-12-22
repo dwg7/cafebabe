@@ -29,6 +29,9 @@ CC0 1.0はそもそも著作権者名義を記載する欄が無い(パブリッ
 - `zukaku` — 印刷アトラス機能を`dwg7/maplibre-gl-atlas`として独立リポジトリに切り出す際、
   当初MITを検討したが、dwg7が法人格を持たないため著作権表示名義が正確でないと判断。
   hfu明示指示によりCC0へ切り替えた(2026-09-09)
+- `yuiseki/maplibre-gl-equaltiles`(進行中) — PR #8「Relicense under CC0 1.0 Universal」が、dwg7 org への
+  移管の前に開かれている。本稿を引用している。2026-12-22時点で OPEN(cafebabe が確認)。equat と mix が
+  複製した`f78f77f`は MIT のまま
 
 ---
 

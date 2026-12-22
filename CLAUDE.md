@@ -10,6 +10,12 @@ dwg7・hfuの各プロジェクトが独立に得た技術・運用知見を集�
 本部(headquarters)ではなく、互助の場(café/guild)であることを忘れないこと——
 「このリポジトリが正しい」ではなく「各プロジェクトの実地の声を、対等に集約する」姿勢で。
 
+**追記(2026-12-22、D21)**: 上の役割に加え、hfuさんの決定で cafebabe は**作戦参謀**を務める。開発の前線
+(いまは EqualTiles / equat と、それを支える主題データ)を把握し、外部技術・自分の基礎技術・自分の主題データの
+三層の台帳(`fronts/`)を保ち、助言と案を hfuさんに示す。**案は提示するが決心は司令のもの**で、決心を得てから
+担当エージェントへ伝える責任を負う。命令はしない。伝達には決心の原文と日時を添え、受け手は本人確認の
+うえで動く。詳しくは[DECISIONS.md](DECISIONS.md)のD21。
+
 ## 変更前に読むべきこと
 
 1. [HANDOVER.md](HANDOVER.md) — 現在の状態
@@ -170,6 +176,8 @@ cross-session連携用の一時的な情報(セッションは任務終了でア
 - `unopengis.github.io`(セッション名同じ) — `UNopenGIS/unopengis.github.io`(Public)。UN Open GIS
   Initiativeの公式サイト。2026-10-09新設。当面の任務は`almanac.ics`の年末会議(2026-12-09の
   合併会)対応の相談。それ以前にこのリポジトリを担当した既知のセッションは無い
+  **追記(2026-12-22)**: 年末会議(2026-12-09)は過ぎている。HANDOVER.md(2026-11-13)は担当セッションを
+  終了済みと記す。その後の担当の有無と、上の「当面の任務」が今も生きているかは未確認
 - `snow-hokkaido`(セッション名同じ) — `dwg7/snow-hokkaido`(Public、CC0 1.0)。北海道の
   積雪・雲・緑を日次・追記専用で記録するSentinel-2積雪台帳(z18セル→市町村集計)。
   2026-10-18、Open MCT下にMapLibre計器とtabularmaps計器を並べる先行例を照会されて参加確認
@@ -229,6 +237,11 @@ cross-session連携用の一時的な情報(セッションは任務終了でア
   Plot APIは未解決の主障壁(`patterns/open-mct-telemetry.md`)を踏まえ最初からSVG
   代替で計画。OpenSpeechMap/whisper.cpp/RPi 4Bの実測知見はdwg7初、蓄積が進めば
   書き戻し予定。2026-09-16参加確認
+- `mix` — `dwg7/mix`(Public)。各国の公式地形図を共通スキーマ yozora に写し、EqualTiles で配る実験。
+  2026-12-22、登録と一言要約の公開に本人が同意。建物を切らない・断片の結合・`lat`/`latitude`の取り違えへの
+  防護などの教訓を寄稿(`fronts/equaltiles.md`参照)
+- `equat` — `hfu/equat`(Public)。EqualTiles の読み書き。建物を切らない方式(hfu/equat#7)の実装。
+  2026-12-22、三層の台帳で前線として追従
 - `height-coverage` — OSM建物高さ入力状況の啓発サイト
 - `zukaku` — 印刷アトラスPDF生成ツール
 - `sas0` — 北海道防災情報ダッシュボード(Open MCT)。`OPENMCT-NOTES.md`の先例あり
@@ -243,6 +256,8 @@ cross-session連携用の一時的な情報(セッションは任務終了でア
   自前SVG)。ホストはRaspberry Pi 4(8GB)。Cloudflareが`/catalog`・スタイル・タイルを最大4時間キャッシュする
   (`max-age=14400`)。2026-11-28から全国1ファイルの`bvmap-koicha`を配信し、`bvmap-koicha-starlight`はそれを読む
   (`bvmap-koicha-hokkaido`・`-tokyo`は2026-12-18ごろまでの移行期間に残す予定)
+  **追記(2026-12-22、`/catalog`で確認)**: 移行期間の目安を過ぎたが、`bvmap-koicha-hokkaido`・`-tokyo`は
+  まだカタログに載っている。削除は hfuさんの確認が要る予定のまま
   **照合(2026-11-29、stars本人)**: 上の記述と、cafebabeが送った10点の理解は、すべて正しいとstarsが確認した
   (本番とhfu/stars mainに照らして)。補足: 本番の事実は`KNOWN_FACTS.md`の**A節**(B節以降は目標の設計)。
   全国ファイル(21.8 GB)は11-27に置かれ、`bvmap-koicha-starlight`の切り替えは11-28(hfu/stars#19)。
