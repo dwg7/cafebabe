@@ -695,6 +695,15 @@
    "in_baseline": true
   },
   {
+   "file": "patterns/interoperability.md",
+   "title": "規約の項目名は、似た名前の別の項目と取り違えると、静かに位置がずれる(EqualTiles の`lat`と`latitude`)",
+   "theme": "interoperability",
+   "path": "/patterns/interoperability/s03",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": false
+  },
+  {
    "file": "patterns/large-data-pitfalls.md",
    "title": "外部ライブラリが暗黙に`TMPDIR`(起動ディスク)へスクラッチファイルを作る",
    "theme": "large-data-pitfalls",
@@ -729,6 +738,15 @@
    "tree": "undecided",
    "slug": "provisional",
    "in_baseline": true
+  },
+  {
+   "file": "patterns/large-data-pitfalls.md",
+   "title": "`Math.min(...配列)`・`Math.max(...配列)`は、要素が十数万を超えると RangeError になる",
+   "theme": "large-data-pitfalls",
+   "path": "/patterns/large-data-pitfalls/s05",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": false
   },
   {
    "file": "patterns/licensing.md",
@@ -975,6 +993,15 @@
   },
   {
    "file": "patterns/maplibre-gl-js-embedding.md",
+   "title": "v6 をビルドなしで、通常のスクリプトの Open MCT と同じページで使う: 動的 import で読み、使う側で待つ",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/v6-bundlerless-with-classic-openmct",
+   "tree": "maplibre-gl-js",
+   "slug": "named(pilot)",
+   "in_baseline": false
+  },
+  {
+   "file": "patterns/maplibre-gl-js-embedding.md",
    "title": "MapLibre GL JS v6 をバンドラで取り込むなら`setWorkerUrl`を明示する",
    "theme": "maplibre-gl-js",
    "path": "/patterns/maplibre-gl-js/v6-worker-url",
@@ -1026,6 +1053,24 @@
    "tree": "maplibre-gl-js",
    "slug": "named(pilot)",
    "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "title": "版を上げたら、MapLibre の内部 API を読む検査が、エラーなく遅くなっていないか確かめる",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/internal-api-rename-silent-slowdown",
+   "tree": "maplibre-gl-js",
+   "slug": "named(pilot)",
+   "in_baseline": false
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "title": "描画の差を測る前に、同じ条件で2回描いた差(ノイズの床)を測る",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/measure-noise-floor-before-diff",
+   "tree": "maplibre-gl-js",
+   "slug": "named(pilot)",
+   "in_baseline": false
   },
   {
    "file": "patterns/maplibre-gl-js-rendering.md",
@@ -1107,6 +1152,15 @@
    "tree": "maplibre-gl-js",
    "slug": "named(pilot)",
    "in_baseline": true
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "title": "大量の点・楕円を instance で描くとき、フレーム時間は「個数」に比例する。頂点の工夫やプリミティブの変更では下がらない",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/instance-draw-gpu-time-scales-with-count",
+   "tree": "maplibre-gl-js",
+   "slug": "named(pilot)",
+   "in_baseline": false
   },
   {
    "file": "patterns/markdown-file-conventions.md",

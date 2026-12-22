@@ -1003,6 +1003,104 @@ landscape要素の高さを`calc(210mm - 1mm)`のように、`@page`高さより
   0.1mmでは再発・1mmで解消という二分探索の結果を記録、adr/0001追記・D13、
   2026-10-02。cafebabe側でコードの存在を確認)
 
+# /patterns/maplibre-gl-js/instance-draw-gpu-time-scales-with-count
+- title: 大量の点・楕円を instance で描くとき、フレーム時間は「個数」に比例する。頂点の工夫やプリミティブの変更では下がらない
+- status: reported
+- generality: 個別事情(dorayaki。計測は Apple M1/M4 のヘッドレス Brave のみ。実例1件、2026-12-22)
+- evidence: 単一事例(dorayaki、2026-12-17〜22)。E074・E076 の表は cafebabe が原文で確認。Apple M4 のみの計測
+- renamed-from: `patterns/maplibre-gl-js-rendering.md` の「大量の点・楕円を instance で描くとき、フレーム時間は「個数」に比例する。頂点の工夫やプリミティブの変更では下がらない」
+
+## 状況
+MapLibre GL JS v6 のカスタムレイヤーで、数百万個のサーフェル(楕円のスプラット)を instance 描画する場面
+(`prerender`でパスを分け、`render`で最前面の深度を書いてテレインやほかのレイヤーとの前後を保つ)。
+
+## 問題
+描画が重いとき、画素数(フラグメント)、頂点処理、プリミティブ数のどれが効いているのかを推測で最適化しがち。
+
+## 解決
+タイマークエリでレイヤーの GPU 時間を測り、一度に一つだけ変える(dorayaki の E074〜E076)。結果:
+- **個数が半分になると時間は約 0.49〜0.53 倍**(E074)。時間は個数にほぼ比例した。
+- **画素数を4倍にしても、flat は 0〜1 ms、soft は 0〜2.4 ms、surface は 2〜5.6 ms しか増えない**(devicePixelRatio 2、E074)。
+- 頂点処理の3種の削減は 0〜3%(E075)。
+- **スプラットごとに1プリミティブ(三角形1枚・点スプライト)にすると、四角形の 2.4〜3.3 倍遅くなった**(E076)。
+  推測を反証した例。何が効いているかは E076 でも説明しきれていない。
+測定の前に、同じ条件で2回描いた差が0であることを確かめる([`maplibre-gl-js-output-testing.md`](maplibre-gl-js-output-testing.md)参照)。
+
+## 実例
+- `dwg7/dorayaki` — `EXPERIMENTS.md`の E074〜E076(2026-12-17、えしの報告。cafebabe は E074・E076 の表を原文で確認)。
+  Apple M4 のみで、他のGPUでの傾向は未確認
+
+# /patterns/maplibre-gl-js/internal-api-rename-silent-slowdown
+- title: 版を上げたら、MapLibre の内部 API を読む検査が、エラーなく遅くなっていないか確かめる
+- status: reported
+- generality: 個別事情(snow-hokkaido。実例1件、2026-12-22)
+- evidence: 単一事例(snow-hokkaido、PR #31)。cafebabe は差分と公開ページの版を確認
+- renamed-from: `patterns/maplibre-gl-js-output-testing.md` の「版を上げたら、MapLibre の内部 API を読む検査が、エラーなく遅くなっていないか確かめる」
+
+## 状況
+地図の読み込み完了を待つために、`map.style.sourceCaches`や`_tiles`のような内部の構造を数える検査を持つ場面。
+
+## 問題
+MapLibre の内部の名前は、マイナー版の間でも変わる。5.6.0 → 5.24.2 で`sourceCaches`は`tileManagers`に、
+タイル表は`_tiles`から`_inViewTiles._tiles`に変わった。古い名前を読む検査は、例外にならず「数が増えない」
+ため、待ちが毎回上限(12秒)に当たるだけで、遅くなる形で壊れる。
+
+## 解決
+版を上げるPRで、検査の所要時間も見る。新旧どちらの名前も読む書き方にしておく
+(`st.tileManagers || st.sourceCaches`、`c._tiles || (c._inViewTiles && c._inViewTiles._tiles)`)。
+
+## 実例
+- `snow-hokkaido` — 5.6.0 → 5.24.2・PMTiles 4.5.0 の更新(PR #31、2026-12-21マージ。cafebabe は差分と公開ページの版を確認。
+  再生速度とコンソールにエラーが無いことは本人の報告)
+
+# /patterns/maplibre-gl-js/measure-noise-floor-before-diff
+- title: 描画の差を測る前に、同じ条件で2回描いた差(ノイズの床)を測る
+- status: reported
+- generality: 個別事情(dorayaki。実例1件、2026-12-22)
+- evidence: 単一事例(dorayaki の scripts/render-views.mjs)。cafebabe はコードを確認
+- renamed-from: `patterns/maplibre-gl-js-output-testing.md` の「描画の差を測る前に、同じ条件で2回描いた差(ノイズの床)を測る」
+
+## 状況
+描画の順序や設定を変えたとき、画面がどれだけ変わるかをピクセルで比べる場面。
+
+## 問題
+同じ順序で描き直しても、描画自体の揺らぎでピクセルが変わることがある。比べる前にその床を知らないと、
+差が「変えたことの効果」か「ただの揺らぎ」か分からない。
+
+## 解決
+`sameOrder`(同じ順序で2回描いた差)と`reversed`(順序を逆にした差)を同時に出し、変化した画素の割合・
+8レベルを超えた割合・最大差の3つで見る。
+
+## 実例
+- `dwg7/dorayaki` — `scripts/render-views.mjs`の`pageOrder`(E068)。cafebabe はコードを確認
+
+# /patterns/maplibre-gl-js/v6-bundlerless-with-classic-openmct
+- title: v6 をビルドなしで、通常のスクリプトの Open MCT と同じページで使う: 動的 import で読み、使う側で待つ
+- status: reported
+- generality: 個別事情(sas0。実例1件、2026-12-22)
+- evidence: 単一事例(sas0 D87、2026-12-21)。cafebabe は公開ページの import・modulepreload・SRI を確認。実クリックは未検証
+- renamed-from: `patterns/maplibre-gl-js-embedding.md` の「v6 をビルドなしで、通常のスクリプトの Open MCT と同じページで使う: 動的 import で読み、使う側で待つ」
+
+## 状況
+バンドラを使わず、Open MCT 4.x を通常の`<script>`で読むページに、ESM のみの MapLibre v6 を入れる場面
+(v6 には UMD の`maplibre-gl.js`が無く、`.mjs`と`.css`だけ)。
+
+## 問題
+- `module`はクラシックスクリプトの**後**に実行される。Open MCT を起動する時点では`window.maplibregl`が無い。
+- ESM の SRI は`import`自体には付けられない。
+
+## 解決
+- `window.READY = import('https://unpkg.com/maplibre-gl@6.23.0/dist/maplibre-gl.mjs').then(m => { window.maplibregl = m })`
+  とし、地図を描く側の先頭で`await`する。import の Promise を reject させて失敗表示を出す(待ち続けない)。
+- SRI は`<link rel="modulepreload" href="…" integrity="sha384-…" crossorigin>`に付ける。誤ったハッシュで実際に
+  ブロックされ、地図だけが失敗表示になり、ほかの計器は動き続けた(sas0 の実測の報告)。
+- 実クリックは検証できず、ハンドラを直接呼んだ。実測だが、実クリックの検証ではない、と本人が区別して書いている。
+
+## 実例
+- `sas0` — D87、コミット`ddfe865`(2026-12-21)。cafebabe は公開ページの`import()`・`modulepreload`・SRI を確認。
+  描画・ホバー等が v5 と同じ結果だったことは本人の報告。関連: [`static-site-publishing.md`](static-site-publishing.md)・
+  v6 を本流とする 2026-12-04 の記録
+
 # /system-record/history/preamble-rendering
 - title: MapLibre GL JS: レンダリング・スタイル設計
 - status: reported

@@ -619,6 +619,38 @@
    "path": "/patterns/verification-discipline/technical-guide-extract-and-run-commands",
    "status": "reported",
    "evidence": "単一事例(rpi3-server-guide)"
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "match": "大量の点・楕円を instance で描くとき",
+   "tree": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/instance-draw-gpu-time-scales-with-count",
+   "status": "reported",
+   "evidence": "単一事例(dorayaki、2026-12-17〜22)。E074・E076 の表は cafebabe が原文で確認。Apple M4 のみの計測"
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "match": "版を上げたら、MapLibre の内部 API",
+   "tree": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/internal-api-rename-silent-slowdown",
+   "status": "reported",
+   "evidence": "単一事例(snow-hokkaido、PR #31)。cafebabe は差分と公開ページの版を確認"
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "match": "描画の差を測る前に",
+   "tree": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/measure-noise-floor-before-diff",
+   "status": "reported",
+   "evidence": "単一事例(dorayaki の scripts/render-views.mjs)。cafebabe はコードを確認"
+  },
+  {
+   "file": "patterns/maplibre-gl-js-embedding.md",
+   "match": "v6 をビルドなしで、通常のスクリプトの Open MCT",
+   "tree": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/v6-bundlerless-with-classic-openmct",
+   "status": "reported",
+   "evidence": "単一事例(sas0 D87、2026-12-21)。cafebabe は公開ページの import・modulepreload・SRI を確認。実クリックは未検証"
   }
  ],
  "preambles": [

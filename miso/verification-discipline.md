@@ -112,6 +112,9 @@ self-checks.md`)はPRレビュー・自己申告の文脈だったが、cross-se
   差し戻し→staccato-ecosystemが撤回→今度はstaccato-ecosystemがvolca側の別の誤り
   (上記ラベル/echo混同)を発見して返す、という一方の権威に依らない相互検証が機能した
   (`dwg7/staccato-ecosystem`のDECISIONS.md D12、commit `07a00de`参照)
+- `sas0` — 2026-12-22、cafebabe(参謀役)が伝えた「hfuさんが認可した」を、**本人にそのセッションで確認する
+  まで実施の根拠にしない**と明言し、読み取りだけを行った。hfuさんが直接伝えた後に実施した。
+  伝達の側は、決心の原文・日時と、本人が直接伝える文面を添える運用にした(DECISIONS.md D21)
 
 # /patterns/verification-discipline/observation-mismatch-to-single-variable-repro
 - title: 観測の食い違いは、条件を書き合うのではなく単一変数の再現手順に変換して渡す
