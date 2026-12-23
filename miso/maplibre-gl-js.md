@@ -1100,6 +1100,20 @@ MapLibre の内部の名前は、マイナー版の間でも変わる。5.6.0 �
 - `sas0` — D87、コミット`ddfe865`(2026-12-21)。cafebabe は公開ページの`import()`・`modulepreload`・SRI を確認。
   描画・ホバー等が v5 と同じ結果だったことは本人の報告。関連: [`static-site-publishing.md`](static-site-publishing.md)・
   v6 を本流とする 2026-12-04 の記録
+- `snow-hokkaido` — PR #34(2026-12-22 マージ)。同じ方式を、CDN のタグ全部(Open MCT の CSS・JS、MapLibre の CSS、
+  PMTiles)に sha384 で適用し、ES モジュールには`modulepreload`+`integrity`を付けた。正しいハッシュで地図が出て
+  (6.23.1)、わざと誤らせると`maplibre-gl.mjs`がブロックされ、地図だけが失敗表示になりほかは動くことを、本人が
+  ローカルサーバで確認。実クリックの検証ではない点は sas0 と同じ(報告)
+
+**SRI が覆わないもの(追記 2026-12-23。cafebabe が確認した事実と、推論を分ける)**
+- **事実**: SRI は`modulepreload`したメインの`.mjs`にしか効かない。MapLibre が自分で取りに行くワーカー
+  `maplibre-gl-worker.mjs`は覆われない(6.23.0 は 506,608 B、6.23.1 は 506,836 B。cafebabe が実測)。
+  Open MCT が CSS の`url()`で読む`.woff`、2本目のスタイルシート(`espressoTheme.css`)も覆われない。
+- **推論**: CDN が改ざんされた場合、ワーカーは検査なしで実行される。メインだけ固定しても、ワーカーの側で
+  同じ危険が残る。
+- **覆うには**: MapLibre を自分のオリジンから配り、`setWorkerUrl`で指す(次の節)。これは別の決定で、配信物の
+  更新手順(版を上げるたびにハッシュを取り直す)も増える。
+- 自分のオリジンからすべてを配る構成(例: yotei)には、この穴がない。
 
 # /system-record/history/preamble-rendering
 - title: MapLibre GL JS: レンダリング・スタイル設計
