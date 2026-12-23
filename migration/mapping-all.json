@@ -1073,6 +1073,24 @@
    "in_baseline": false
   },
   {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "title": "同梱ライブラリを差し替えたら、差し替え前後のカメラ値と抜き出した画素を比べる",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/swap-bundled-library-compare-camera-and-pixels",
+   "tree": "maplibre-gl-js",
+   "slug": "named(pilot)",
+   "in_baseline": false
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "title": "画面が隠れていると描画が止まる・絞られる。コマの書き出しは `map.redraw()` で同期的に描く",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/hidden-page-render-stall-use-sync-redraw",
+   "tree": "maplibre-gl-js",
+   "slug": "named(pilot)",
+   "in_baseline": false
+  },
+  {
    "file": "patterns/maplibre-gl-js-rendering.md",
    "title": "バージョン選定はバンドラの有無で決まる",
    "theme": "maplibre-gl-js",
@@ -1158,6 +1176,15 @@
    "title": "大量の点・楕円を instance で描くとき、フレーム時間は「個数」に比例する。頂点の工夫やプリミティブの変更では下がらない",
    "theme": "maplibre-gl-js",
    "path": "/patterns/maplibre-gl-js/instance-draw-gpu-time-scales-with-count",
+   "tree": "maplibre-gl-js",
+   "slug": "named(pilot)",
+   "in_baseline": false
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "title": "地上の目線のカメラが後ろへ押し出されるときは、`maxZoom` の既定値(22)を上げる",
+   "theme": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/ground-level-camera-pushed-back-raise-maxzoom",
    "tree": "maplibre-gl-js",
    "slug": "named(pilot)",
    "in_baseline": false

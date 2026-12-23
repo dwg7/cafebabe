@@ -651,6 +651,30 @@
    "path": "/patterns/maplibre-gl-js/v6-bundlerless-with-classic-openmct",
    "status": "reported",
    "evidence": "単一事例(sas0 D87、2026-12-21)。cafebabe は公開ページの import・modulepreload・SRI を確認。実クリックは未検証"
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "match": "同梱ライブラリを差し替えたら",
+   "tree": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/swap-bundled-library-compare-camera-and-pixels",
+   "status": "reported",
+   "evidence": "単一事例(AX、PRIVATE。本人の報告のみ、cafebabe は未確認。2026-12-23)"
+  },
+  {
+   "file": "patterns/maplibre-gl-js-output-testing.md",
+   "match": "画面が隠れていると描画が止まる",
+   "tree": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/hidden-page-render-stall-use-sync-redraw",
+   "status": "reported",
+   "evidence": "単一事例(AX、PRIVATE。本人の報告のみ、cafebabe は未確認。2026-12-23)"
+  },
+  {
+   "file": "patterns/maplibre-gl-js-rendering.md",
+   "match": "地上の目線のカメラが後ろへ",
+   "tree": "maplibre-gl-js",
+   "path": "/patterns/maplibre-gl-js/ground-level-camera-pushed-back-raise-maxzoom",
+   "status": "reported",
+   "evidence": "単一事例(AX、PRIVATE。本人の報告のみ、cafebabe は未確認。2026-12-23)"
   }
  ],
  "preambles": [

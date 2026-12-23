@@ -1115,6 +1115,67 @@ MapLibre の内部の名前は、マイナー版の間でも変わる。5.6.0 �
   更新手順(版を上げるたびにハッシュを取り直す)も増える。
 - 自分のオリジンからすべてを配る構成(例: yotei)には、この穴がない。
 
+# /patterns/maplibre-gl-js/swap-bundled-library-compare-camera-and-pixels
+- title: 同梱ライブラリを差し替えたら、差し替え前後のカメラ値と抜き出した画素を比べる
+- status: reported
+- generality: 個別事情(AX。報告のみ、実例1件、2026-12-23)
+- evidence: 単一事例(AX、PRIVATE。本人の報告のみ、cafebabe は未確認。2026-12-23)
+- renamed-from: `patterns/maplibre-gl-js-output-testing.md` の「同梱ライブラリを差し替えたら、差し替え前後のカメラ値と抜き出した画素を比べる」
+
+## 状況
+地図ライブラリ(MapLibre 等)を、リポジトリに同梱した版から別の版に差し替える場面。
+
+## 問題
+差し替えで、カメラの挙動や描画が変わったかどうかを、目視だけでは確かめにくい。
+
+## 解決
+同じ操作の前後で、カメラの値(中心・ズーム・方位・傾き等)と、画面から抜き出した画素を記録して比べる。
+差があれば、どちらの面で出たかが分かる。
+
+## 実例
+- `AX`(`hfu/ax`、PRIVATE) — 本人の報告(2026-12-23)。cafebabe は本人の文面をそのまま登録したもので、確認していない。
+
+# /patterns/maplibre-gl-js/hidden-page-render-stall-use-sync-redraw
+- title: 画面が隠れていると描画が止まる・絞られる。コマの書き出しは `map.redraw()` で同期的に描く
+- status: reported
+- generality: 個別事情(AX。報告のみ、実例1件、2026-12-23)
+- evidence: 単一事例(AX、PRIVATE。本人の報告のみ、cafebabe は未確認。2026-12-23)
+- renamed-from: `patterns/maplibre-gl-js-output-testing.md` の「画面が隠れていると描画が止まる・絞られる。コマの書き出しは `map.redraw()` で同期的に描く」
+
+## 状況
+地図を1コマずつ画像に書き出して映像にする場面(ブラウザのタブや画面が隠れていることがある)。
+
+## 問題
+ブラウザは、隠れた画面の描画を止めたり、頻度を絞ったりする。書き出しがアニメーションフレームに頼ると、
+コマが欠けたり遅れたりする。
+
+## 解決
+`map.redraw()` で、その場で同期的に描き、描いた直後に画素を取り出す。AX は、この方法が確実だったと報告している。
+
+## 実例
+- `AX`(`hfu/ax`、PRIVATE) — 本人の報告(2026-12-23)。cafebabe は確認していない。関連: 同ファイルの
+  オフスクリーン描画のパターン。
+
+# /patterns/maplibre-gl-js/ground-level-camera-pushed-back-raise-maxzoom
+- title: 地上の目線のカメラが後ろへ押し出されるときは、`maxZoom` の既定値(22)を上げる
+- status: reported
+- generality: 個別事情(AX。報告のみ、実例1件、2026-12-23)
+- evidence: 単一事例(AX、PRIVATE。本人の報告のみ、cafebabe は未確認。2026-12-23)
+- renamed-from: `patterns/maplibre-gl-js-rendering.md` の「地上の目線のカメラが後ろへ押し出されるときは、`maxZoom` の既定値(22)を上げる」
+
+## 状況
+地上に近い視点(目線の高さ)にカメラを置く、MapLibre の3D表現の場面。
+
+## 問題
+`maxZoom` の既定値は22で、地上の目線のカメラが、必要なズームに届かず、後ろへ押し出されることがある。
+
+## 解決
+`maxZoom` を24に上げる。AX は、これで直ったと報告している。
+
+## 実例
+- `AX`(`hfu/ax`、PRIVATE) — 本人の報告(2026-12-23)。cafebabe は確認していない(既定値22・上げた値24は
+  本人の記述)。
+
 # /system-record/history/preamble-rendering
 - title: MapLibre GL JS: レンダリング・スタイル設計
 - status: reported
