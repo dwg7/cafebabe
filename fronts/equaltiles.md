@@ -46,6 +46,6 @@
 
 - プラグインの dwg7 への移管(PR #8 のマージは済み)。
 - **`.equat`はベクタだけではない**: `dwg7/yotei`は標高(raster-dem)を hpxd の`.equat`にして Source Cooperative に置く
-  (3ファイルの SHA-256 が README と一致、確認済み)。標高は yotei が担当。
+  (3ファイルの SHA-256 が README と一致、確認済み)。
 - SPEC の建物のはみ出しの上限、`kind`/`levels.step`の扱い。
 - Kenji 氏への連絡の一本化(hfuさんの決心待ち)。
