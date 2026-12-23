@@ -1,5 +1,63 @@
 # HANDOVER
 
+## 追記 2026-12-23(compact 前の引き継ぎ。下の 2026-12-22 の記述より新しい)
+
+**進め方(hfuさんの決定、2026-12-23)**: 先に下の「整理の対象」をすべて片づけ、そのあとで mix の巨大データ問題に取り組む。
+実作業(PR、測定の実行)は mix と equat で閉じる。cafebabe は計画と記録の側にいる。実行の go は hfuさんから mix へ直接出す。
+
+**整理の対象(未了、順不同)**
+1. yotei(`dwg7/yotei`)の7コミットが`hfu@users.noreply.github.com`(IDなしの単純形式)。履歴の書き換えと slate の git 設定の
+   修正は hfuさんの判断。ほかに、公開 CLAUDE.md・`tools/`の`/Volumes/...`パス、`documents/reports/`の同一ファイルの重複、
+   README(北海道)と Y9(全国)の食い違いが未解消。
+2. sas0 の SRI: snow-hokkaido は A 案(主 `maplibre-gl.mjs` の modulepreload だけに SRI、穴を文書化、PR #34)で決定済み。
+   sas0 にも同じ穴があることを確認済み(読み取り)。A 案を当てはめるかは hfuさんの決心待ち(cafebabe の推奨は当てはめる)。
+3. AX(PRIVATE)の登録と教訓の使用(D19)。
+4. `AGENTS.md`(未追跡)の出所。
+5. `main` への取り込み(未実施): SRI の穴のパターン(`maplibre-gl-js-embedding.md`。事実と推測を分け、6.23.0 と 6.23.1 の
+   worker 大きさ 506,608/506,836 B を記す)、snow-hokkaido の module 起動の別方式、`fronts/equaltiles.md`の更新(プラグイン
+   PR #8 は 2026-12-22 02:21 UTC にマージ、`.equat`は raster-dem の hpxd も持つ)、`PROJECTS.md`への yotei。取り込み後に
+   `miso-pilot`へ main をマージし、対応表を足し、木を作り直して検査を再実行する。
+6. 比喩の実験(hfuさん承認済み、未着手): 仮説は「比喩を正確な用語に展開すると客観性の評価が上がる」(H1)、理解度は変わらない(H2)。
+   盲検の独立サブエージェントで、約30節を層化して抽出。検出は独立、書き換えは別担当、事実保存は機械検査、評価は左右無作為の
+   対比較。対照群は「比喩に触れず同じ長さにした書き直し」。事前の基準: 対照比の勝率 70% 以上(同点除く)かつ客観性平均 +0.5 以上、
+   理解度が下がらず、事実の欠落 0 で支持。50% 以下か理解度低下で反証。`scratch/`で行い、`miso/`の本文と`normative`の節は触らない。
+   cafebabe は検出も採点もしない。
+7. miso の品質点検: `migration/QUALITY.md`と`quality_scan.py`は`miso-pilot`に在る。独立の点検の結果は`migration/quality/<テーマ>.md`、
+   修正は移行のコミットとは別のコミット。段階2の続き(data-provenance、aerial-photogrammetry、小さいテーマ)と B2 の採点の
+   記録(RESULTS)も未了。
+8. 他: stars の`-hokkaido`/`-tokyo`削除(hfuさんの確認が要る)、pmtiles の版の不一致(sas0 4.3.0 と snow-hokkaido 4.5.0)、
+   UNopenGIS/7 の週次確認、`verification-discipline-self-checks.md`への実例追記(下の mix の件。hfuさんの確認後)。
+
+**dorayaki の面座標の件(2026-12-23、記録)**: 上流 equaltiles の issue #5 で、dorayaki の surfel タイルは order 12 以下で
+x,y が SPEC §3 の面座標ではなく、タイルのアフィン枠の逆変換を通した値だと指摘された(最大のずれ: order 5 で約2.6 km、
+6 で約640 m、8 で約40 m、12 で約0.16 m。13 以上は無視できる)。方針は「全 order で厳密な面座標を格納し、order 13 未満だけ
+ビューアで厳密に投影」(dorayaki #206)。**dorayaki に限定される見込み。数値の検証と、読み手側の確認は残る。** 根拠(コードの読み取り):
+equat の`assign.ts`と bvmapet の`cellassign.mjs`は`toFaceXY`の厳密な面座標を量子化するだけ。dorayaki の識別子
+(`EXACT_BELOW`、`metresToUv`、`exactMetres`、`hpxFrame`)は`dwg7/dorayaki`の外に無い(`gh search code`。PRIVATE は対象外)。
+yotei は HEALPix セルそのものがピクセルで近似の工程が無い。未検証: equat と mix の低 order(2〜10)の出力を独立実装と
+突き合わせる数値検査、プラグイン(読み手)の投影の厳密さ。dorayaki の改修結果が出たら、「SPEC の面座標と実装都合の座標の区別」を
+`interoperability.md`に追記する価値がある。
+
+**bvmap の`.equat`(mix の巨大データ問題。整理の後に着手)**
+- hfuさんの決定(2026-12-23): 案(a1)= order k ← z min(k+3, 16)、ただし order 11 の最大タイルが密な場所(新宿・渋谷)で
+  512 KiB を超えうるので、段階1の測定が条件。ファイル名は`bvmap-hokkaido-1.equat`と`bvmap-1.equat`(全国)。ellipsoid は GRS80。
+  order は bvmap の全データ(offset 3 で order 2〜14)。入力は koicha でなく bvmap(国土地理院の更新に追従しやすい)。
+  段階0(equat の改修)は mix が PR、equat がレビュー。go は hfuさんから mix へ。bvmapet は基本凍結
+  (`scratch/bvmapet-freeze-prompt.md`を hfuさんが中継)。
+- 事実(私が確認): GSI 原本`optimal_bvmap-v1.pmtiles`は 16,900,460,966 B、Last-Modified 2026-11-26、タイルごとに
+  Last-Modified と ETag が返る。stars の bvmap は ETag(弱)と max-age=14400 のみで更新日が分からない。
+  slate の`/Volumes/pmtiles-store/gsi-bvmap-2026-11/`に原本が在る(ハッシュの再計算はしていない)。データのボリュームは
+  gsi2024-5 が 1.8 TiB 空き、pmtiles-store が 1.1 TiB 空き、起動ディスクは 42 GiB。メモリ 16 GiB、10 コア。
+- mix の北海道の bake(order 1〜14、offset 3、max-z 16)は 2026-12-23 07:55 に order 11 の途中でヒープ不足により異常終了
+  (ヒープ上限 6,144 MB 指定、ピーク 約8.1 GB、実時間 4,671 秒)。mix は 18:39 に「進行中」と誤報告し、確認後に訂正した
+  (ログ末尾だけを見てプロセスを確認しなかった)。空の一時ディレクトリ`.equat-bake-IwfK4g`が残る(削除は hfuさんの確認後)。
+  order 9 に約13分、order 10 に約20分。1 order を全部メモリに持つ制約が根拠で、分割処理が必須。
+- equat のレビュー基準(main 08b47a1 前提): 新オプション無しの出力不変、`--z-offset 3 --max-z 16`の order 14 が offset 2 の
+  order 14 と一致、分割あり/なしの一致、gzip の OS バイト(level 6 のまま 255)と made の指定、`bake.ts:152-154`のスプレッド除去、
+  `bake-verify`の分割、枝刈りは手元の PMTiles なら無効、分割 order = 元の z − 8、並列は 2〜4 プロセス、中間ファイルは
+  データのボリュームへ。
+- 運用の教訓: ピアの「進行中」報告は、PID と最終ログ時刻を添えさせ、こちらでも実状態(ps とログの更新時刻)を確認する。
+
 ## 追記 2026-12-22(この下の 2026-11-13 の記述より新しい。書き直しは別途)
 
 - **役割(D21)**: cafebabe は作戦参謀。案は hfuさんに示し、決心を得てから担当エージェントへ伝える。
