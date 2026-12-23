@@ -34,6 +34,7 @@
 | plateau-juice | https://github.com/dwg7/plateau-juice | PLATEAU(札幌市の3D都市モデル)の建築物から幾何と個体識別子を切り離し、属性(用途・構造・建築年・階数)だけを集計して眺める試み(公開: https://dwg7.unopengis.org/plateau-juice/)。2026-10-02新規参加(教訓調査への回答で判明) |
 | rpi3-server-guide | https://github.com/dwg7/rpi3-server-guide | Raspberry Pi 3(1GB)でGeoServer/MapServerを動かすハンズオンガイド(単一静的HTMLページ、GitHub Pages公開)。2026-10-02新規参加(教訓調査への回答で判明) |
 | snow-hokkaido | https://github.com/dwg7/snow-hokkaido | 北海道の積雪・雲・緑を、Web Mercator z18グリッド上で日次・追記専用に記録する台帳(Sentinel-2先行、COG/Parquet/STAC、市町村集計)。CC0 1.0。段階1は大雪山系の9タイル。Open MCT 4.3.1の下にMapLibre計器とtabularmaps計器(`tabularmaps/do`の描画コアをvendoring)を別リーフで並べる構成。2026-10-18新規参加(Open MCT先行例の照会で判明) |
+| yotei | https://github.com/dwg7/yotei | 北海道の標高(raster-dem)を EqualTiles(HEALPix)にし、1エリア1つの`.equat`ファイルで配る。準備段階。CC0 1.0。2026-12-22作成。各ピクセルが HEALPix のセルなので、メルカトルへの変換を挟まない |
 | kcai | https://github.com/dwg7/kcai | AIと共創した知識(Knowledge Co-created with AI)を、出典つきの短いMarkdown「踏み跡」として共有するための原則・形式・流れ。AIそのものは共有せず、各人が自分のAIを持ち込む(BYOA)。CC0 1.0。2026-10-19作成 |
 | miso | https://github.com/dwg7/miso | 人とAIが時間をかけて醸す知識を、1つのMarkdownファイル(境界を持つエージェントが携行する「宇宙」)に収める方法。運用型と探索・理解型がある。**旧称kcaim**(2026-11-07に`dwg7/kcaim`から改称、旧URLは転送される)。CC0 1.0。2026-10-27作成 |
 | miso-geo | https://github.com/dwg7/miso-geo | 地誌(geographic documentation)を、Markdown(`## geometry`にGeoJSON)と小さなMapLibreビューアで書く試み。**旧称kcaim-geo**(2026-11-11時点でGitHub上の名前はmiso-geoに転送される)。CC0 1.0。2026-10-31作成 |

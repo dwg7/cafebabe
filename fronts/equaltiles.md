@@ -14,7 +14,8 @@
 | 自分の主題データ | mix(`dwg7/mix`)、dorayaki(`dwg7/dorayaki`。長崎 約107 GB)、ax(PRIVATE)、snow-hokkaido、cvalda ほか | dwg7・hfu |
 
 プラグイン`yuiseki/maplibre-gl-equaltiles`は外部(yuiseki 氏)。equat と mix は`f78f77f`(MIT)を複製して
-使う。PR #8(MIT→CC0)は、dwg7 org への移管の前提として **OPEN**(2026-12-22 確認)。
+使う。PR #8(MIT→CC0)は、dwg7 org への移管の前提として 2026-12-22 02:21 UTC に**マージ済み**(2026-12-23 に`gh`で確認。
+移管そのものの有無は未確認)。
 
 ## 追従する3つの上流(2026-12-22 時点)
 
@@ -43,6 +44,8 @@
 
 ## 次に見るもの
 
-- PR #8 の行方と、プラグインの dwg7 への移管。
+- プラグインの dwg7 への移管(PR #8 のマージは済み)。
+- **`.equat`はベクタだけではない**: `dwg7/yotei`は標高(raster-dem)を hpxd の`.equat`にして Source Cooperative に置く
+  (3ファイルの SHA-256 が README と一致、確認済み)。標高は yotei が担当。
 - SPEC の建物のはみ出しの上限、`kind`/`levels.step`の扱い。
 - Kenji 氏への連絡の一本化(hfuさんの決心待ち)。
