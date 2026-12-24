@@ -43,6 +43,7 @@
 | kcai-un-docs | https://github.com/dwg7/kcai-un-docs | 国連文書(UN80、OICT、安保理、UN-GGIM等)の地理空間に関わる踏み跡を集めるkcaiのインスタンス。CC0 1.0。2026-10-26作成 |
 | dorayaki | https://github.com/dwg7/dorayaki | 2次元の地図タイルでサーフェル(surfel)を運ぶ実験。Surfel Blockの形式、MLTのフレーム、MapLibre GL JS 6のデモ。CC0 1.0。2026-11-13新規参加(MapLibre 6のPages公開の照会で判明) (**追記 2026-12-22**: 現在は長崎(約107 GB、face1)をEqualTiles A(正積緯度)で公開済み。前の一言は古い。しき・えしの回答による) |
 | mix | https://github.com/dwg7/mix | 各国の公式地形図を共通スキーマ yozora に写し、EqualTiles で配る実験。2026-12-22登録(本人が一言要約の公開に同意) |
+| maplibre-gl-equaltiles | https://github.com/dwg7/maplibre-gl-equaltiles | EqualTiles(HEALPix の正積タイル)を MapLibre GL JS で表示するプラグイン。タイルサーバーなしで公開済みのアーカイブを直接読み、ブラウザーの中で Web Mercator のベクタタイルと標高タイルに変換する(HEALPix 投影そのものを描くページもある)。デモ: https://dwg7.unopengis.org/maplibre-gl-equaltiles/ 。Unlicense(著作権者の名前が要らず、DPG 標準が求める OSI 承認のライセンスでもあるため)。2026-12-24 に yuiseki の個人リポジトリから移管 |
 | michiyuki | https://github.com/dwg7/michiyuki | dorayaki系の道具。しきが一言要約の公開に同意(2026-12-22)。内容の詳細は未確認 |
 | cvalda | https://github.com/dwg7/cvalda | 北海道で、GSI bvmap系の建物(stars配信のbvmap-koicha-hokkaido)に写っていない建物を、Overture Mapsの建物でブラウザ上だけで補う地図ビューア兼書き出しツール。事前結合データは作らない。Vite+TypeScript+MapLibre GL JS、単一`index.html`、Pages配信。2026-11-20作成、2026-11-21新規参加(相談で判明) |
 | GeoServer on Raspberry Pi(`rpi-geoserver0`) | https://github.com/dwg7/rpi-geoserver0 (PRIVATE) | RPi3 + Ubuntu Server、ハードウェア限界の計測。姉妹プロジェクトkaga0とはOS選定が意図的に異なる。2026-09-13新規参加 |
