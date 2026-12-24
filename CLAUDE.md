@@ -258,6 +258,8 @@ cross-session連携用の一時的な情報(セッションは任務終了でア
   (`bvmap-koicha-hokkaido`・`-tokyo`は2026-12-18ごろまでの移行期間に残す予定)
   **追記(2026-12-22、`/catalog`で確認)**: 移行期間の目安を過ぎたが、`bvmap-koicha-hokkaido`・`-tokyo`は
   まだカタログに載っている。削除は hfuさんの確認が要る予定のまま
+  **追記(2026-12-24)**: 上の2つは削除された。`https://stars.optgeo.org/bvmap-koicha-hokkaido`と`-tokyo`は404、
+  `bvmap-koicha`は200で、`/catalog`に残る koicha のソースは`bvmap-koicha`だけ(確認済み)。
   **照合(2026-11-29、stars本人)**: 上の記述と、cafebabeが送った10点の理解は、すべて正しいとstarsが確認した
   (本番とhfu/stars mainに照らして)。補足: 本番の事実は`KNOWN_FACTS.md`の**A節**(B節以降は目標の設計)。
   全国ファイル(21.8 GB)は11-27に置かれ、`bvmap-koicha-starlight`の切り替えは11-28(hfu/stars#19)。
