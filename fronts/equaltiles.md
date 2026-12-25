@@ -73,3 +73,14 @@
 - yotei: 渡島を加えた4地区のアップロードが hfuさんの操作待ちで、公開済みの3ファイルも作り直したものに差し替わる予定
   (yotei の報告)。上の「SHA-256 が一致」は、差し替え前の3ファイルについての確認。
 
+
+## 2026-12-25: SPEC は authalic のみになった
+
+equat の共有を受け、一次情報で確かめた(2026-12-25 夜)。
+
+- **SPEC**(kenjiyoshidahome2026-bit/equaltiles、`e67760c` の時点の`SPEC.md`): `lat`は常に`"authalic"`。
+  `lat`の無いカタログと`"geodetic"`のカタログは EqualTiles の束ではない。地球では最大約14 km ずれる。
+- **equat**: [hfu/equat#35](https://github.com/hfu/equat/pull/35) をマージ(`4049171`)して追従。
+- **公開データ**: `foil4gr1/equat/sapporo/` の一覧に geodetic の束は無く、authalic の2ファイルがある。
+- **確かめていないこと**: HPXD(標高形式)と trees 層の追加の中身。公開中の各束の`lat`(上の 12-24 の記録にある
+  NYC の geodetic の束が、dorayaki#219 の後にどうなったかを含む)。
