@@ -84,3 +84,21 @@ equat の共有を受け、一次情報で確かめた(2026-12-25 夜)。
 - **公開データ**: `foil4gr1/equat/sapporo/` の一覧に geodetic の束は無く、authalic の2ファイルがある。
 - **確かめていないこと**: HPXD(標高形式)と trees 層の追加の中身。公開中の各束の`lat`(上の 12-24 の記録にある
   NYC の geodetic の束が、dorayaki#219 の後にどうなったかを含む)。
+
+## 2026-12-25(決定): geodetic(G)の束を無くす
+
+hfuさんの決定(equat のセッションでの決定を equat が伝え、cafebabe のセッションで「1 は間違いない」と確認)。
+
+- **方針**: EqualTiles の SPEC.md に忠実に従い、`lat`は authalic だけ。G の束は、`.equat` も以前の12ファイル形式も
+  削除の対象(stars にあるものを含みうる)。
+- **順序**: ① 代わりの authalic(A)版があるかを中身で確かめ、無ければ先に作る → ② `equat check`に合格したら
+  hfuさんの確認を得て公開 → ③ 読み元(カード・リンク・切り替え・デモ・サイト)を A に差し替える → ④ 公開サイトで
+  成功を確かめる → ⑤ G の写しを取ってから消す。利用者から見てリンク切れにしない。
+- **新しい生産**: なるべく [cosmotiler](https://github.com/yuiseki/cosmotiler)、難しければ`equat bake`。どちらも
+  公開前に`equat check`の合格が必須。目安は、OSM・GeoJSON・GeoTIFF からは cosmotiler、Web Mercator の
+  ベクタタイルからは`equat bake`。
+- **記録**: 各プロジェクトは、消した G に対して作るべき A を自分の記録に書く。lat の無い`index.json`は
+  geodetic と読む。
+- **削除の承認**: この決定は個々の削除の承認ではない。対象の一覧を hfuさんに示し、確認を得て行う。
+- **状況(equat の報告、cafebabe は未確認)**: Source Cooperative の G 18件のうち8件は削除済み、10件は mix の
+  公開待ち。A が無いのは bvmapet(stars の北海道と昭和基地)だけで、担当セッションは未定。
