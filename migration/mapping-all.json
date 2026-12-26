@@ -174,16 +174,16 @@
   },
   {
    "file": "patterns/agent-execution-gotchas.md",
-   "title": "タイムアウト無しのバックグラウンドSSH/ネットワーク一発コマンドは、無応答のまま無限に居座りうる",
+   "title": "アプリの再起動をまたぐ長いバッチは、セッションから切り離し、完了の印と再開の手段を持たせる",
    "theme": "agent-execution-gotchas",
    "path": "/patterns/agent-execution-gotchas/s03",
    "tree": "undecided",
    "slug": "provisional",
-   "in_baseline": true
+   "in_baseline": false
   },
   {
    "file": "patterns/agent-execution-gotchas.md",
-   "title": "リモートホストへ送り込んだスクリプト内で`ssh`ループを回すと、内側の`ssh`が親の標準入力を奪う",
+   "title": "タイムアウト無しのバックグラウンドSSH/ネットワーク一発コマンドは、無応答のまま無限に居座りうる",
    "theme": "agent-execution-gotchas",
    "path": "/patterns/agent-execution-gotchas/s04",
    "tree": "undecided",
@@ -192,7 +192,7 @@
   },
   {
    "file": "patterns/agent-execution-gotchas.md",
-   "title": "サンドボックス化シェルでの`curl`結果は変数経由ではなく一時ファイル経由で扱う",
+   "title": "リモートホストへ送り込んだスクリプト内で`ssh`ループを回すと、内側の`ssh`が親の標準入力を奪う",
    "theme": "agent-execution-gotchas",
    "path": "/patterns/agent-execution-gotchas/s05",
    "tree": "undecided",
@@ -201,7 +201,7 @@
   },
   {
    "file": "patterns/agent-execution-gotchas.md",
-   "title": "バックグラウンドプロセス起動後、シェルのcwdが暗黙にリセットされることがある",
+   "title": "サンドボックス化シェルでの`curl`結果は変数経由ではなく一時ファイル経由で扱う",
    "theme": "agent-execution-gotchas",
    "path": "/patterns/agent-execution-gotchas/s06",
    "tree": "undecided",
@@ -210,7 +210,7 @@
   },
   {
    "file": "patterns/agent-execution-gotchas.md",
-   "title": "権限分類器は、ユーザーの直接指示があっても自己の権限設定ファイルへの書き込みをブロックする",
+   "title": "バックグラウンドプロセス起動後、シェルのcwdが暗黙にリセットされることがある",
    "theme": "agent-execution-gotchas",
    "path": "/patterns/agent-execution-gotchas/s07",
    "tree": "undecided",
@@ -219,9 +219,18 @@
   },
   {
    "file": "patterns/agent-execution-gotchas.md",
-   "title": "短いtimeoutで「リモート更新→即reboot」を1コマンドに包むと、処理続行中のプロセスを見失う",
+   "title": "権限分類器は、ユーザーの直接指示があっても自己の権限設定ファイルへの書き込みをブロックする",
    "theme": "agent-execution-gotchas",
    "path": "/patterns/agent-execution-gotchas/s08",
+   "tree": "undecided",
+   "slug": "provisional",
+   "in_baseline": true
+  },
+  {
+   "file": "patterns/agent-execution-gotchas.md",
+   "title": "短いtimeoutで「リモート更新→即reboot」を1コマンドに包むと、処理続行中のプロセスを見失う",
+   "theme": "agent-execution-gotchas",
+   "path": "/patterns/agent-execution-gotchas/s09",
    "tree": "undecided",
    "slug": "provisional",
    "in_baseline": true
