@@ -17,6 +17,10 @@
 使う。PR #8(MIT→CC0)は、dwg7 org への移管の前提として 2026-12-22 02:21 UTC に**マージ済み**(2026-12-23 に`gh`で確認。
 移管そのものの有無は未確認)。
 
+**訂正(2026-12-27)**: 上の「外部(yuiseki 氏)」は古い。プラグインは 2026-12-24 に `dwg7/maplibre-gl-equaltiles` へ
+移管され(dwg7/cafebabe#4 の指摘)、ライセンスは Unlicense(12-27 に`gh`で確認)。デモは
+https://dwg7.unopengis.org/maplibre-gl-equaltiles/ (同日に 200 を確認)。equat と mix の複製が更新されたかは未確認。
+
 ## 追従する3つの上流(2026-12-22 時点)
 
 - **SPEC**: `e20f792`(12-20)で**正積緯度(authalic)が定義**。`index.json`の`lat`("authalic"|"geodetic"、
