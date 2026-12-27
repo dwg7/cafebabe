@@ -1,5 +1,16 @@
 # HANDOVER
 
+## 2026-12-27 の引き継ぎ(下の本文より新しい)
+
+- 決定: D22(PR は手元でマージ)、D23(ライブラリアン)、D24(slate のゴミ箱)。G の束は無くす
+  ([fronts/equaltiles.md](fronts/equaltiles.md))。
+- 進行中: **slate のディスク整理**(cafebabe は台帳と段取りの係。データは動かさない)。申告は stars・mix・しきが
+  届き、yotei が未着。詳しい台帳と段取りは slate の `/Volumes/ngs/slate-ledger-draft.md`(公開しない)。
+- 長いバッチ: yotei の全国計算と mix の世界版が slate で実行中(12-27 午前の時点)。重い走査をしない。
+- hfuさんの返事待ち: yotei の PR 13、たくみの削除の確認。
+- 急がない持ち越し: waterloo の `docs/equaltiles.md`、古い3セッション(evergreen・cvalda・bvmap-koicha)、
+  比喩の実験、`AGENTS.md`、miso の品質点検。
+
 ## 追記 2026-12-24(18時台の状態。下の 2026-12-23 の記述より新しい)
 
 **整理の対象(2026-12-23 の8項目)の状態**
